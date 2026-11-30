@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     // Block legacy non-Supabase OTP bypass when Firebase or standardized auth is active
     if (!isRealSupabaseConfigured()) {
       return NextResponse.json(
-        { error: "Phone OTP login is disabled. Please sign in with Google or Email & Password." },
+        { error: "Phone OTP login is disabled. Please sign in with Google." },
         { status: 410 },
       );
     }

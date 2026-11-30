@@ -5,6 +5,7 @@ import {
   fetchFirestoreUserProfile,
   getActiveFirebaseSession,
   isFirebaseServerConfigured,
+  isGoogleSignInProvider,
   normalizeDisplayName,
   saveFirestoreUserProfile,
   setFirebaseSessionCookies,
@@ -74,6 +75,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: err instanceof Error ? err.message : "Invalid authentication token." },
         { status: 401 },
+      );
+    }
+
+    if (!isGoogleSignInProvider(verified.signInProvider)) {
+      logger.warn("auth.non_google_provider_rejected", {
+        provider: verified.signInProvider,
+      });
+      return NextResponse.json(
+        { error: "Only Google Sign-In is supported on this platform." },
+        { status: 403 },
       );
     }
 

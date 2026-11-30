@@ -51,22 +51,12 @@ export function getGoogleAuthProvider(): GoogleAuthProvider {
 }
 
 const AUTH_ERROR_MESSAGES: Record<string, string> = {
-  "auth/email-already-in-use":
-    "An account with this email already exists. Please log in instead.",
-  "auth/invalid-credential":
-    "Invalid email or password. Please check your details and try again.",
-  "auth/wrong-password":
-    "Incorrect password. Please try again or reset your password.",
-  "auth/user-not-found":
-    "No account found with this email. Please sign up first.",
-  "auth/weak-password": "Password must be at least 6 characters long.",
-  "auth/invalid-email": "Please enter a valid email address.",
   "auth/popup-closed-by-user":
     "Google sign-in was cancelled before finishing. Please try again.",
   "auth/popup-blocked":
     "Your browser blocked the Google popup. Please allow popups for this site and retry.",
   "auth/cancelled-popup-request":
-    "Another sign-in popup is already open. Please finish or retry.",
+    "Another Google sign-in popup is already open. Please finish or retry.",
   "auth/unauthorized-domain":
     "This domain is not yet authorized for Google Sign-In in Firebase settings.",
   "auth/too-many-requests":
@@ -74,9 +64,11 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
   "auth/user-disabled":
     "This account has been disabled or suspended. Contact support for help.",
   "auth/account-exists-with-different-credential":
-    "An account already exists for this email using password login. Sign in with your password instead.",
+    "This email is linked to another sign-in method. Please continue with Google using this email.",
+  "auth/invalid-credential":
+    "Google authentication could not be verified. Please try signing in again.",
   "auth/network-request-failed":
-    "Network error connecting to authentication servers. Check your internet and try again.",
+    "Network error connecting to Google authentication servers. Check your internet and try again.",
 };
 
 /** Maps Firebase Auth errors to clear, user-friendly UI error messages. */

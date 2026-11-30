@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import type { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
-import { normalizeDisplayName } from "@/lib/firebase/server";
+import { isGoogleSignInProvider, normalizeDisplayName } from "@/lib/firebase/server";
 import {
   hasPlausibleFirebaseTokenCookie,
   signFirebaseSessionCookie,
@@ -121,5 +121,13 @@ describe("Standardized Firebase Auth Session & Firestore Security", () => {
     else process.env.VERCEL = prevVercel;
     if (prevAppUrl === undefined) delete process.env.NEXT_PUBLIC_APP_URL;
     else process.env.NEXT_PUBLIC_APP_URL = prevAppUrl;
+  });
+
+  it("permits only Google OAuth sign-in providers for Firebase sessions", () => {
+    expect(isGoogleSignInProvider("google.com")).toBe(true);
+    expect(isGoogleSignInProvider("password")).toBe(false);
+    expect(isGoogleSignInProvider("phone")).toBe(false);
+    expect(isGoogleSignInProvider("")).toBe(false);
+    expect(isGoogleSignInProvider(undefined)).toBe(false);
   });
 });

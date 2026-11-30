@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
     // Block legacy non-Supabase OTP bypass so no unverified session cookies can be minted
     if (!isRealSupabaseConfigured()) {
       return NextResponse.json(
-        { error: "Phone OTP verification is disabled. Sign in with Google or Email & Password." },
+        { error: "Phone OTP verification is disabled. Please sign in with Google." },
         { status: 410 },
       );
     }

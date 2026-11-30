@@ -61,6 +61,11 @@ export function isFirebaseServerConfigured(): boolean {
   );
 }
 
+/** Enforces Google OAuth as the sole allowed Firebase sign-in provider. */
+export function isGoogleSignInProvider(signInProvider: string | undefined | null): boolean {
+  return signInProvider === "google.com";
+}
+
 /** Ensures displayName always satisfies Firestore trimmed length 2..100. */
 export function normalizeDisplayName(rawName: string | undefined | null, fallbackEmail?: string): string {
   const candidate = (rawName ?? "").trim() || (fallbackEmail ? fallbackEmail.split("@")[0].trim() : "");
