@@ -99,15 +99,15 @@ export function LoginForm({
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-lg shadow-gray-200/40 sm:p-7">
+    <div className="luxury-card p-5 sm:p-7">
       {/* 1. Log In / Sign Up Segmented Switcher */}
-      <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 text-xs font-bold uppercase tracking-wider">
-        <div className="flex items-center justify-center rounded-lg bg-white py-2.5 text-[#0B6E4F] shadow-xs">
+      <div className="font-mono-tech mb-6 grid grid-cols-2 gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1 text-[11px] font-medium uppercase tracking-[0.14em]">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] py-2.5 text-[var(--brand)] shadow-xs">
           Log In
         </div>
         <Link
           href="/signup"
-          className="flex items-center justify-center rounded-lg py-2.5 text-gray-500 transition hover:text-gray-900"
+          className="flex items-center justify-center rounded-lg py-2.5 text-[var(--ink-muted)] transition hover:text-[var(--ink)]"
         >
           Sign Up
         </Link>
@@ -115,11 +115,15 @@ export function LoginForm({
 
       {/* 2. Google-Only Sign-In */}
       <div className="space-y-4">
-        <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200/80 bg-[#EBF7F2]/70 p-3.5 text-xs leading-relaxed text-[#08523B]">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6E4F]" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] p-3.5 text-xs leading-relaxed text-[var(--ink)]">
+          <ShieldCheck
+            className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]"
+            aria-hidden="true"
+          />
           <p>
             Sign in with your verified Google account. No passwords needed — new
-            accounts will complete quick role selection right after Google sign-in.
+            accounts will complete quick role selection right after Google
+            sign-in.
           </p>
         </div>
 
@@ -127,9 +131,13 @@ export function LoginForm({
           type="button"
           disabled={googleLoading}
           onClick={handleGoogleSignIn}
-          className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm font-semibold text-gray-800 shadow-xs transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--brand)]/45 hover:bg-[var(--surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <svg
+            className="h-5 w-5 shrink-0"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
             <path
               fill="#4285F4"
               d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -153,16 +161,22 @@ export function LoginForm({
         {error ? (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 p-3 text-xs text-[var(--danger)]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
             <p className="font-medium">{error}</p>
           </div>
         ) : null}
 
-        <p className="pt-2 text-center text-xs text-gray-500">
+        <p className="pt-2 text-center text-xs text-[var(--ink-muted)]">
           Don&apos;t have an account yet?{" "}
-          <Link href="/signup" className="font-bold text-[#0B6E4F] hover:underline">
+          <Link
+            href="/signup"
+            className="font-semibold text-[var(--brand)] hover:underline"
+          >
             Register here
           </Link>
         </p>

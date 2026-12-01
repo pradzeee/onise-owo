@@ -40,19 +40,28 @@ export default async function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
       <Header />
 
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-8 sm:py-12">
         <div className="mb-6 text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-[#EBF7F2] px-3 py-1 text-xs font-bold text-[#08523B]">
-            <Sparkles className="h-3.5 w-3.5 text-[#0B6E4F]" />
-            Fast &amp; verified setup
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/85 px-3.5 py-1 backdrop-blur-md">
+            <Sparkles
+              className="h-3.5 w-3.5 text-[var(--accent)]"
+              aria-hidden="true"
+            />
+            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              01 — ACCOUNT CREATION
+            </span>
           </div>
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-gray-900 sm:text-3xl">
-            Create your account
+          <h1 className="font-serif-display mt-3.5 text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
+            Create your{" "}
+            <em className="italic font-medium text-[var(--accent)]">
+              verified
+            </em>{" "}
+            account
           </h1>
-          <p className="mt-1.5 text-xs text-gray-500 sm:text-sm">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
             Join thousands connecting with skilled artisans across Nigeria.
           </p>
         </div>
@@ -63,27 +72,41 @@ export default async function SignupPage() {
         />
 
         {/* Trust Badges Footer */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-gray-500">
-          <span className="flex items-center gap-1">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#0B6E4F]" />
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[11px] font-medium text-[var(--ink-muted)]">
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck
+              className="h-3.5 w-3.5 text-[var(--brand)]"
+              aria-hidden="true"
+            />
             Identity Verified
           </span>
-          <span>•</span>
-          <span className="flex items-center gap-1">
-            <Lock className="h-3.5 w-3.5 text-[#0B6E4F]" />
+          <span aria-hidden="true">•</span>
+          <span className="flex items-center gap-1.5">
+            <Lock
+              className="h-3.5 w-3.5 text-[var(--brand)]"
+              aria-hidden="true"
+            />
             Paystack Escrow
           </span>
-          <span>•</span>
-          <span>NDPA 2023 Compliant</span>
+          <span aria-hidden="true">•</span>
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em]">
+            NDPA 2023
+          </span>
         </div>
 
-        <p className="mt-4 text-center text-[11px] leading-relaxed text-gray-400">
+        <p className="mt-4 text-center text-[11px] leading-relaxed text-[var(--ink-muted)]">
           By signing up, you agree to our{" "}
-          <Link href="/terms" className="underline hover:text-gray-600">
+          <Link
+            href="/terms"
+            className="text-[var(--ink)] underline underline-offset-2 transition hover:text-[var(--brand)]"
+          >
             Terms
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className="underline hover:text-gray-600">
+          <Link
+            href="/privacy"
+            className="text-[var(--ink)] underline underline-offset-2 transition hover:text-[var(--brand)]"
+          >
             Privacy Policy
           </Link>
           .

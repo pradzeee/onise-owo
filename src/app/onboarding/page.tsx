@@ -41,37 +41,55 @@ export default async function OnboardingPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
       <Header isAuthenticated />
 
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-8 sm:py-12">
         <div className="mb-6 text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-[#EBF7F2] px-3 py-1 text-xs font-bold text-[#08523B]">
-            <Sparkles className="h-3.5 w-3.5 text-[#0B6E4F]" />
-            Final step — Account setup
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/85 px-3.5 py-1 backdrop-blur-md">
+            <Sparkles
+              className="h-3.5 w-3.5 text-[var(--accent)]"
+              aria-hidden="true"
+            />
+            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              02 — FINAL ACCOUNT SETUP
+            </span>
           </div>
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-gray-900 sm:text-3xl">
-            Welcome to {APP_NAME}
+          <h1 className="font-serif-display mt-3.5 text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
+            Welcome to{" "}
+            <em className="italic font-medium text-[var(--accent)]">
+              {APP_NAME}
+            </em>
           </h1>
-          <p className="mt-1.5 text-xs text-gray-500 sm:text-sm">
-            Tell us how you&apos;ll use the platform and confirm our legal terms.
+          <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+            Tell us how you&apos;ll use the platform and confirm our legal
+            terms.
           </p>
         </div>
 
         <OnboardingForm />
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-gray-500">
-          <span className="flex items-center gap-1">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#0B6E4F]" />
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[11px] font-medium text-[var(--ink-muted)]">
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck
+              className="h-3.5 w-3.5 text-[var(--brand)]"
+              aria-hidden="true"
+            />
             Identity Verified
           </span>
-          <span>•</span>
-          <span className="flex items-center gap-1">
-            <Lock className="h-3.5 w-3.5 text-[#0B6E4F]" />
+          <span aria-hidden="true">•</span>
+          <span className="flex items-center gap-1.5">
+            <Lock
+              className="h-3.5 w-3.5 text-[var(--brand)]"
+              aria-hidden="true"
+            />
             Paystack Escrow
           </span>
-          <span>•</span>
-          <Link href="/privacy" className="underline hover:text-gray-700">
+          <span aria-hidden="true">•</span>
+          <Link
+            href="/privacy"
+            className="font-mono-tech text-[10px] uppercase tracking-[0.12em] underline underline-offset-2 transition hover:text-[var(--ink)]"
+          >
             NDPA 2023 Compliant
           </Link>
         </div>

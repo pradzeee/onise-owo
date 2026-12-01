@@ -134,16 +134,16 @@ export function SignupForm({
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-lg shadow-gray-200/40 sm:p-7">
+    <div className="luxury-card p-5 sm:p-7">
       {/* 1. Log In / Sign Up Segmented Switcher */}
-      <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 text-xs font-bold uppercase tracking-wider">
+      <div className="font-mono-tech mb-6 grid grid-cols-2 gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1 text-[11px] font-medium uppercase tracking-[0.14em]">
         <Link
           href="/login"
-          className="flex items-center justify-center rounded-lg py-2.5 text-gray-500 transition hover:text-gray-900"
+          className="flex items-center justify-center rounded-lg py-2.5 text-[var(--ink-muted)] transition hover:text-[var(--ink)]"
         >
           Log In
         </Link>
-        <div className="flex items-center justify-center rounded-lg bg-white py-2.5 text-[#0B6E4F] shadow-xs">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] py-2.5 text-[var(--brand)] shadow-xs">
           Sign Up
         </div>
       </div>
@@ -151,27 +151,36 @@ export function SignupForm({
       {/* 2. Role & Category Selection */}
       <div className="space-y-4">
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700">
-            1. Select Your Account Type
+          <label className="font-mono-tech mb-2.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+            01 — Select Your Account Type
           </label>
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => setRole("customer")}
+              aria-pressed={role === "customer"}
               className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition ${
                 role === "customer"
-                  ? "border-[#0B6E4F] bg-[#EBF7F2] text-[#08523B] ring-2 ring-[#0B6E4F]/20"
-                  : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"
+                  ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--ink)] ring-2 ring-[var(--brand)]/20"
+                  : "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)] hover:border-[var(--ink-muted)]/40 hover:bg-[var(--surface-elevated)]"
               }`}
             >
               <div className="flex w-full items-center justify-between">
-                <User className="h-5 w-5 text-[#0B6E4F]" />
-                {role === "customer" && (
-                  <CheckCircle2 className="h-4 w-4 text-[#0B6E4F]" />
-                )}
+                <User
+                  className="h-5 w-5 text-[var(--brand)]"
+                  aria-hidden="true"
+                />
+                {role === "customer" ? (
+                  <CheckCircle2
+                    className="h-4 w-4 text-[var(--brand)]"
+                    aria-hidden="true"
+                  />
+                ) : null}
               </div>
-              <span className="mt-2 text-sm font-bold">Customer</span>
-              <span className="mt-0.5 text-[11px] leading-tight text-gray-500">
+              <span className="mt-2.5 text-sm font-bold text-[var(--ink)]">
+                Customer
+              </span>
+              <span className="mt-0.5 text-[11px] leading-tight text-[var(--ink-muted)]">
                 Hire trusted artisans for quick jobs
               </span>
             </button>
@@ -179,20 +188,29 @@ export function SignupForm({
             <button
               type="button"
               onClick={() => setRole("artisan")}
+              aria-pressed={role === "artisan"}
               className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition ${
                 role === "artisan"
-                  ? "border-[#0B6E4F] bg-[#EBF7F2] text-[#08523B] ring-2 ring-[#0B6E4F]/20"
-                  : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"
+                  ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--ink)] ring-2 ring-[var(--brand)]/20"
+                  : "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)] hover:border-[var(--ink-muted)]/40 hover:bg-[var(--surface-elevated)]"
               }`}
             >
               <div className="flex w-full items-center justify-between">
-                <Wrench className="h-5 w-5 text-[#0B6E4F]" />
-                {role === "artisan" && (
-                  <CheckCircle2 className="h-4 w-4 text-[#0B6E4F]" />
-                )}
+                <Wrench
+                  className="h-5 w-5 text-[var(--accent)]"
+                  aria-hidden="true"
+                />
+                {role === "artisan" ? (
+                  <CheckCircle2
+                    className="h-4 w-4 text-[var(--brand)]"
+                    aria-hidden="true"
+                  />
+                ) : null}
               </div>
-              <span className="mt-2 text-sm font-bold">Artisan</span>
-              <span className="mt-0.5 text-[11px] leading-tight text-gray-500">
+              <span className="mt-2.5 text-sm font-bold text-[var(--ink)]">
+                Artisan
+              </span>
+              <span className="mt-0.5 text-[11px] leading-tight text-[var(--ink-muted)]">
                 Offer trade skills &amp; receive requests
               </span>
             </button>
@@ -200,17 +218,17 @@ export function SignupForm({
         </div>
 
         {/* Trade Category Selection for Artisans */}
-        {role === "artisan" && (
-          <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2]/60 p-3.5">
+        {role === "artisan" ? (
+          <div className="rounded-xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] p-3.5">
             <label
               htmlFor="trade"
-              className="mb-1.5 block text-xs font-bold text-[#08523B]"
+              className="font-mono-tech mb-2 block text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--brand)]"
             >
-              What is your primary trade?
+              02 — Primary Trade
             </label>
             <div className="relative">
               <Briefcase
-                className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#0B6E4F]"
+                className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[var(--brand)]"
                 aria-hidden="true"
               />
               <select
@@ -218,7 +236,7 @@ export function SignupForm({
                 name="trade"
                 value={trade}
                 onChange={(e) => setTrade(e.target.value)}
-                className="min-h-11 w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 text-sm font-semibold text-gray-900 focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                className="luxury-input min-h-11 w-full pl-10 pr-4 text-sm font-semibold"
               >
                 {TRADES.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -228,22 +246,22 @@ export function SignupForm({
               </select>
             </div>
           </div>
-        )}
+        ) : null}
 
         {/* Mandatory 18+ & Legal Acceptance before Google OAuth */}
-        <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs leading-relaxed text-gray-700">
+        <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 text-xs leading-relaxed text-[var(--ink-muted)]">
           <input
             type="checkbox"
             checked={acceptedTerms}
             onChange={(e) => setAcceptedTerms(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#0B6E4F] focus:ring-[#0B6E4F]"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[var(--border)] accent-[var(--brand)]"
           />
           <span>
             I confirm I am 18 years or older and accept the{" "}
             <Link
               href="/terms"
               target="_blank"
-              className="font-semibold text-[#0B6E4F] underline"
+              className="font-semibold text-[var(--brand)] underline underline-offset-2"
             >
               Terms of Service
             </Link>{" "}
@@ -251,7 +269,7 @@ export function SignupForm({
             <Link
               href="/privacy"
               target="_blank"
-              className="font-semibold text-[#0B6E4F] underline"
+              className="font-semibold text-[var(--brand)] underline underline-offset-2"
             >
               Privacy Policy
             </Link>
@@ -265,9 +283,13 @@ export function SignupForm({
         type="button"
         disabled={googleLoading}
         onClick={handleGoogleSignUp}
-        className="mt-5 flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm font-semibold text-gray-800 shadow-xs transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-5 flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-sm font-semibold text-[var(--ink)] shadow-xs transition hover:border-[var(--brand)]/45 hover:bg-[var(--surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+        <svg
+          className="h-5 w-5 shrink-0"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
           <path
             fill="#4285F4"
             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -288,19 +310,22 @@ export function SignupForm({
         {googleLoading ? "Connecting to Google..." : "Continue with Google"}
       </button>
 
-      {error && (
+      {error ? (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 p-3 text-xs text-[var(--danger)]"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <p className="font-medium">{error}</p>
         </div>
-      )}
+      ) : null}
 
-      <p className="mt-5 text-center text-xs text-gray-500">
+      <p className="mt-5 text-center text-xs text-[var(--ink-muted)]">
         Already registered?{" "}
-        <Link href="/login" className="font-bold text-[#0B6E4F] hover:underline">
+        <Link
+          href="/login"
+          className="font-semibold text-[var(--brand)] hover:underline"
+        >
           Log in to your account
         </Link>
       </p>

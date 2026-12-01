@@ -7,7 +7,10 @@ import { Briefcase, CheckCircle2, Hammer, Search } from "lucide-react";
 import { TRADES, type SelectableRole } from "@/lib/constants";
 
 function createIdempotencyKey(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
   return `onb-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
@@ -69,7 +72,9 @@ export function OnboardingForm() {
       router.push(data.nextPath ?? "/dashboard");
       router.refresh();
     } catch {
-      setError("Network error. Please try again — your request is safe to retry.");
+      setError(
+        "Network error. Please try again — your request is safe to retry.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -78,38 +83,48 @@ export function OnboardingForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-lg shadow-gray-200/40 sm:p-7"
+      className="luxury-card space-y-5 p-5 sm:p-7"
     >
       <div>
-        <h2 className="text-base font-bold text-gray-900">
+        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--brand)]">
+          01 — ROLE SELECTION
+        </p>
+        <h2 className="font-serif-display mt-1 text-2xl font-semibold text-[var(--ink)]">
           Choose your account type
         </h2>
-        <p className="mt-1 text-xs text-gray-600">
-          Select whether you want to hire nearby verified artisans or offer your trade.
+        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+          Select whether you want to hire nearby verified artisans or offer your
+          trade.
         </p>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => setRole("customer")}
             aria-pressed={role === "customer"}
-            className={`relative flex flex-col items-start rounded-xl border-2 p-4 text-left transition ${
+            className={`relative flex flex-col items-start rounded-2xl border p-4 text-left transition ${
               role === "customer"
-                ? "border-[#0B6E4F] bg-[#EBF7F2]/60 ring-2 ring-[#0B6E4F]/15"
-                : "border-gray-200 bg-white hover:border-gray-300"
+                ? "border-[var(--brand)] bg-[var(--brand-soft)] ring-2 ring-[var(--brand)]/20"
+                : "border-[var(--border)] bg-[var(--surface-subtle)] hover:border-[var(--ink-muted)]/40 hover:bg-[var(--surface-elevated)]"
             }`}
           >
             <div className="flex w-full items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EBF7F2] text-[#0B6E4F]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] text-[var(--brand)]">
                 <Search className="h-5 w-5" aria-hidden="true" />
               </span>
               {role === "customer" ? (
-                <CheckCircle2 className="h-5 w-5 text-[#0B6E4F]" aria-hidden="true" />
+                <CheckCircle2
+                  className="h-5 w-5 text-[var(--brand)]"
+                  aria-hidden="true"
+                />
               ) : null}
             </div>
-            <span className="mt-3 text-base font-bold text-gray-900">Customer</span>
-            <span className="mt-1 text-xs leading-relaxed text-gray-600">
-              Find verified plumbers, electricians, tailors, mechanics, and more near you.
+            <span className="mt-3 text-base font-bold text-[var(--ink)]">
+              Customer
+            </span>
+            <span className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              Find verified plumbers, electricians, tailors, mechanics, and more
+              near you.
             </span>
           </button>
 
@@ -117,40 +132,45 @@ export function OnboardingForm() {
             type="button"
             onClick={() => setRole("artisan")}
             aria-pressed={role === "artisan"}
-            className={`relative flex flex-col items-start rounded-xl border-2 p-4 text-left transition ${
+            className={`relative flex flex-col items-start rounded-2xl border p-4 text-left transition ${
               role === "artisan"
-                ? "border-[#0B6E4F] bg-[#EBF7F2]/60 ring-2 ring-[#0B6E4F]/15"
-                : "border-gray-200 bg-white hover:border-gray-300"
+                ? "border-[var(--brand)] bg-[var(--brand-soft)] ring-2 ring-[var(--brand)]/20"
+                : "border-[var(--border)] bg-[var(--surface-subtle)] hover:border-[var(--ink-muted)]/40 hover:bg-[var(--surface-elevated)]"
             }`}
           >
             <div className="flex w-full items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--accent)]">
                 <Hammer className="h-5 w-5" aria-hidden="true" />
               </span>
               {role === "artisan" ? (
-                <CheckCircle2 className="h-5 w-5 text-[#0B6E4F]" aria-hidden="true" />
+                <CheckCircle2
+                  className="h-5 w-5 text-[var(--brand)]"
+                  aria-hidden="true"
+                />
               ) : null}
             </div>
-            <span className="mt-3 text-base font-bold text-gray-900">Artisan</span>
-            <span className="mt-1 text-xs leading-relaxed text-gray-600">
-              Get verified, receive nearby job requests, send quotes, and get paid via
-              Paystack.
+            <span className="mt-3 text-base font-bold text-[var(--ink)]">
+              Artisan
+            </span>
+            <span className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              Get verified, receive nearby job requests, send quotes, and get
+              paid via Paystack.
             </span>
           </button>
         </div>
       </div>
 
-      {role === "artisan" && (
-        <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2]/60 p-4">
+      {role === "artisan" ? (
+        <div className="rounded-xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] p-4">
           <label
             htmlFor="onboardingTrade"
-            className="mb-1.5 block text-xs font-bold text-[#08523B]"
+            className="font-mono-tech mb-2 block text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--brand)]"
           >
-            Select your primary trade
+            02 — Select Your Primary Trade
           </label>
           <div className="relative">
             <Briefcase
-              className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#0B6E4F]"
+              className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[var(--brand)]"
               aria-hidden="true"
             />
             <select
@@ -158,7 +178,7 @@ export function OnboardingForm() {
               name="trade"
               value={trade}
               onChange={(e) => setTrade(e.target.value)}
-              className="min-h-11 w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 text-sm font-semibold text-gray-900 focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+              className="luxury-input min-h-11 w-full pl-10 pr-4 text-sm font-semibold"
             >
               {TRADES.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -168,23 +188,23 @@ export function OnboardingForm() {
             </select>
           </div>
         </div>
-      )}
+      ) : null}
 
-      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
         <label className="flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
             checked={accepted}
             onChange={(e) => setAccepted(e.target.checked)}
             required
-            className="mt-0.5 h-5 w-5 shrink-0 rounded border-gray-400 text-[#0B6E4F] focus:ring-[#0B6E4F]"
+            className="mt-0.5 h-5 w-5 shrink-0 rounded border-[var(--border)] accent-[var(--brand)]"
           />
-          <span className="text-sm leading-relaxed text-gray-800">
+          <span className="text-sm leading-relaxed text-[var(--ink-muted)]">
             I am 18 or older and I accept the{" "}
             <Link
               href="/terms"
               target="_blank"
-              className="font-semibold text-[#0B6E4F] underline underline-offset-2 hover:text-[#08523B]"
+              className="font-semibold text-[var(--brand)] underline underline-offset-2"
             >
               Terms of Service
             </Link>{" "}
@@ -192,7 +212,7 @@ export function OnboardingForm() {
             <Link
               href="/privacy"
               target="_blank"
-              className="font-semibold text-[#0B6E4F] underline underline-offset-2 hover:text-[#08523B]"
+              className="font-semibold text-[var(--brand)] underline underline-offset-2"
             >
               Privacy Policy
             </Link>
@@ -204,7 +224,7 @@ export function OnboardingForm() {
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 px-3.5 py-2.5 text-sm text-[var(--danger)]"
         >
           {error}
         </div>
@@ -213,7 +233,7 @@ export function OnboardingForm() {
       <button
         type="submit"
         disabled={submitting || !role || !accepted}
-        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-3 text-base font-bold text-white shadow-sm transition hover:bg-[#08523B] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[var(--brand-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "Saving..." : "Continue to Oníṣẹ́ ọwọ́"}
       </button>
