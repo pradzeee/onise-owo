@@ -1,37 +1,138 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Warm Alabaster Light Theme */
 :root {
-  --bg: #f8faf9;
-  --surface: #ffffff;
-  --ink: #111827;
-  --muted: #4b5563;
-  --brand: #0b6e4f;
-  --brand-dark: #08523b;
-  --brand-soft: #ebf7f2;
-  --accent: #d97706;
+  color-scheme: light;
+  --bg: #F7F4EE;
+  --surface: #FFFFFF;
+  --surface-elevated: #EFEAE0;
+  --surface-subtle: #FAF8F4;
+  --ink: #171411;
+  --ink-muted: #665E54;
+  --muted: #665E54;
+  --border: #E5DEC9;
+  --brand: #0B6E4F;
+  --brand-dark: #08523B;
+  --brand-soft: #EBF7F2;
+  --accent: #B86B27;
+  --accent-soft: #FDF3E7;
+  --danger: #B91C1C;
+  --glow-brand: rgba(11, 110, 79, 0.08);
+  --glow-accent: rgba(184, 107, 39, 0.09);
+  --shadow-card: 0 1px 2px rgba(23, 20, 17, 0.04), 0 12px 32px -12px rgba(23, 20, 17, 0.08);
+}
+
+/* Obsidian Espresso Dark Theme */
+.dark {
+  color-scheme: dark;
+  --bg: #0D0B0A;
+  --surface: #151210;
+  --surface-elevated: #1C1815;
+  --surface-subtle: #110F0D;
+  --ink: #F5EFE6;
+  --ink-muted: #9E9488;
+  --muted: #9E9488;
+  --border: rgba(245, 239, 230, 0.11);
+  --brand: #10B981;
+  --brand-dark: #059669;
+  --brand-soft: rgba(16, 185, 129, 0.14);
+  --accent: #D9944F;
+  --accent-soft: rgba(217, 148, 79, 0.14);
+  --danger: #F87171;
+  --glow-brand: rgba(16, 185, 129, 0.12);
+  --glow-accent: rgba(217, 148, 79, 0.11);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 44px -18px rgba(0, 0, 0, 0.72);
 }
 
 * {
   box-sizing: border-box;
+  border-color: var(--border);
 }
 
 html,
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .luxury-card,
+  .luxury-input {
+    transition: none !important;
+  }
 }
 
 a {
   color: inherit;
+}
+
+::selection {
+  background-color: var(--brand-soft);
+  color: var(--ink);
+}
+
+/* Editorial Typography & Surface Helpers */
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, Cambria, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.06em;
+}
+
+.luxury-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.luxury-input {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 0.875rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.luxury-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.luxury-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.ambient-canvas {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 45% at 85% 0%, var(--glow-accent) 0%, transparent 70%),
+    radial-gradient(50% 40% at 10% 15%, var(--glow-brand) 0%, transparent 72%);
 }
