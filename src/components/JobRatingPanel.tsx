@@ -77,13 +77,16 @@ export function JobRatingPanel({
   }
 
   return (
-    <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section className="luxury-card space-y-4 p-5 sm:p-6">
       <div>
-        <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
-          <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
+        <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+          03 — ESCROW &amp; CHAT • REVIEW
+        </span>
+        <h2 className="font-serif-display mt-1 flex items-center gap-2 text-xl font-semibold text-[var(--ink)]">
+          <Star className="h-4.5 w-4.5 fill-[var(--accent)] text-[var(--accent)]" />
           Ratings &amp; Reviews
         </h2>
-        <p className="mt-0.5 text-xs text-gray-600">
+        <p className="mt-1 text-xs text-[var(--ink-muted)]">
           Each side can submit one 1–5 star review with an optional comment after a job is
           confirmed.
         </p>
@@ -92,47 +95,59 @@ export function JobRatingPanel({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700"
+          className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-[var(--danger)]"
         >
           {error}
         </div>
       ) : null}
 
       {notice ? (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-[#EBF7F2] px-3.5 py-2.5 text-xs text-[#08523B]">
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--brand)]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{notice}</span>
         </div>
       ) : null}
 
       {!myReview ? (
-        <form onSubmit={handleSubmit} className="space-y-3 rounded-xl bg-gray-50 p-4">
-          <p className="text-xs font-semibold text-gray-800">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4"
+        >
+          <p className="text-xs font-semibold text-[var(--ink)]">
             Rate {otherLabel} (1–5 stars):
           </p>
 
           <div className="flex items-center gap-2" role="radiogroup" aria-label="Star rating">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                type="button"
-                role="radio"
-                aria-checked={rating === star}
-                aria-label={`${star} star${star > 1 ? "s" : ""}`}
-                onClick={() => setRating(star)}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white transition hover:border-amber-400"
-              >
-                <Star
-                  className={`h-6 w-6 ${
-                    star <= rating
-                      ? "fill-amber-400 text-amber-500"
-                      : "text-gray-300"
+            {[1, 2, 3, 4, 5].map((star) => {
+              const selected = star <= rating;
+              return (
+                <button
+                  key={star}
+                  type="button"
+                  role="radio"
+                  aria-checked={rating === star}
+                  aria-label={`${star} star${star > 1 ? "s" : ""}`}
+                  onClick={() => setRating(star)}
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl border transition active:scale-95 ${
+                    selected
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] shadow-xs"
+                      : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/50"
                   }`}
-                />
-              </button>
-            ))}
+                >
+                  <Star
+                    className={`h-6 w-6 transition ${
+                      selected
+                        ? "fill-[var(--accent)] text-[var(--accent)]"
+                        : "text-[var(--ink-muted)]/40"
+                    }`}
+                  />
+                </button>
+              );
+            })}
             {rating > 0 ? (
-              <span className="ml-1 text-xs font-bold text-gray-700">{rating} / 5</span>
+              <span className="font-mono-tech ml-2 text-xs font-bold text-[var(--accent)]">
+                {rating} / 5
+              </span>
             ) : null}
           </div>
 
@@ -142,46 +157,50 @@ export function JobRatingPanel({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Optional comment (e.g. Punctual, neat work, fair price)"
-            className="w-full rounded-xl border border-gray-300 bg-white p-3 text-sm focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+            className="luxury-input w-full p-3 text-sm"
           />
 
           <button
             type="submit"
             disabled={submitting || rating < 1}
-            className="min-h-11 rounded-xl bg-[#0B6E4F] px-5 text-xs font-bold text-white hover:bg-[#08523B] disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-xl bg-[var(--brand)] px-5 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? "Submitting rating..." : "Submit Rating"}
           </button>
         </form>
       ) : (
-        <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2]/60 p-3.5 text-xs text-[#08523B]">
-          <p className="font-bold">You rated {myReview.rating} / 5 stars</p>
-          {myReview.comment ? <p className="mt-1">{myReview.comment}</p> : null}
+        <div className="rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] p-4 text-xs text-[var(--brand)]">
+          <p className="font-mono-tech font-bold">You rated {myReview.rating} / 5 stars</p>
+          {myReview.comment ? (
+            <p className="mt-1 text-[var(--ink)]">{myReview.comment}</p>
+          ) : null}
         </div>
       )}
 
       {reviews.length > 0 ? (
-        <ul className="divide-y divide-gray-100 text-xs">
+        <ul className="divide-y divide-[var(--border)] text-xs">
           {reviews.map((rev) => (
-            <li key={rev.id} className="py-3 first:pt-0 last:pb-0">
+            <li key={rev.id} className="py-3.5 first:pt-0 last:pb-0">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-gray-900">
+                  <span className="font-bold text-[var(--ink)]">
                     {rev.reviewer_display_name}
                   </span>
-                  <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold capitalize text-gray-600">
+                  <span className="font-mono-tech rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[10px] font-semibold uppercase text-[var(--ink-muted)]">
                     {rev.reviewer_role}
                   </span>
                 </div>
-                <span className="flex items-center gap-0.5 font-bold text-amber-700">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+                <span className="font-mono-tech flex items-center gap-1 font-bold text-[var(--accent)]">
+                  <Star className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]" />
                   {rev.rating}.0
                 </span>
               </div>
               {rev.comment ? (
-                <p className="mt-1 text-gray-700">{rev.comment}</p>
+                <p className="mt-1.5 leading-relaxed text-[var(--ink-muted)]">
+                  {rev.comment}
+                </p>
               ) : null}
-              <p className="mt-1 text-[10px] text-gray-400">
+              <p className="font-mono-tech mt-1.5 text-[10px] text-[var(--ink-muted)]">
                 {formatLagosDateTime(rev.created_at)}
               </p>
             </li>

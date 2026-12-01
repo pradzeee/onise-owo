@@ -42,18 +42,21 @@ export default async function JobDetailPage({
   const { jobId } = await params;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col">
       <Header isAuthenticated roleLabel={profile?.role ?? null} />
 
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/jobs"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-xs transition hover:bg-gray-50 hover:text-gray-900"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] shadow-xs transition hover:border-[var(--brand)]/40 hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to jobs
           </Link>
+          <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+            02 — JOB LEDGER • COMMAND
+          </span>
         </div>
 
         <JobDetailClient jobId={jobId} />

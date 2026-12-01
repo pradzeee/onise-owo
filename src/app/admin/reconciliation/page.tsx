@@ -60,29 +60,45 @@ export default async function AdminReconciliationPage() {
     .limit(30);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
       <Header isAuthenticated roleLabel="admin" />
 
-      <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs sm:p-6">
+      <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Admin console
+          </Link>
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-200 hover:text-gray-900"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to dashboard
+            Dashboard
           </Link>
-          <div className="mt-3 flex items-center gap-2">
-            <Scale className="h-6 w-6 text-[#0B6E4F]" />
-            <h1 className="text-xl font-black tracking-tight text-gray-900 sm:text-2xl">
-              Daily Paystack Reconciliation
-            </h1>
-          </div>
-          <p className="mt-1 text-sm text-gray-600">
-            Compares Oníṣẹ́ ọwọ́&apos;s verified whole-kobo payment ledger against Paystack
-            settled transactions each Africa/Lagos day.
-          </p>
         </div>
+
+        <section className="luxury-card p-6 sm:p-8">
+          <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+            03 — TREASURY LEDGER
+          </p>
+          <div className="mt-3 flex items-start gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] text-[var(--brand)]">
+              <Scale className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h1 className="font-serif-display text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
+                Daily Paystack <span className="italic text-[var(--brand)]">Reconciliation</span>
+              </h1>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                Compares Oníṣẹ́ ọwọ́&apos;s verified whole-kobo payment ledger against Paystack
+                settled transactions each Africa/Lagos day.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <AdminReconciliationClient
           reports={(reports ?? []) as ReconciliationReportRecord[]}

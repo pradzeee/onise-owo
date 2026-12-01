@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  ShieldAlert,
+  ShieldCheck,
+} from "lucide-react";
 import { ArtisanOnboardingForm } from "@/components/ArtisanOnboardingForm";
 import { Header } from "@/components/Header";
 import {
@@ -67,7 +73,9 @@ export default async function ArtisanOnboardingPage() {
         .maybeSingle(),
       supabase
         .from("guarantor_verifications")
-        .select("id, artisan_id, guarantor_name, status, confirmed_at, sms_sent_at, created_at, updated_at")
+        .select(
+          "id, artisan_id, guarantor_name, status, confirmed_at, sms_sent_at, created_at, updated_at",
+        )
         .eq("artisan_id", user.id)
         .maybeSingle(),
     ]);
@@ -82,122 +90,159 @@ export default async function ArtisanOnboardingPage() {
     artisan.verification_status === "rejected" ||
     verification?.provider_status === "failed";
 
-  const metaTrade = (user.user_metadata as { trade?: string } | undefined)?.trade;
-  const defaultTrade = TRADES.some((t) => t.id === (artisan?.trade ?? metaTrade))
+  const metaTrade = (user.user_metadata as { trade?: string } | undefined)
+    ?.trade;
+  const defaultTrade = TRADES.some(
+    (t) => t.id === (artisan?.trade ?? metaTrade),
+  )
     ? ((artisan?.trade ?? metaTrade) as ArtisanTrade)
     : "plumber";
   const defaultName =
     artisan?.full_name ??
     profile.display_name ??
-    (user.user_metadata as { display_name?: string } | undefined)?.display_name ??
+    (user.user_metadata as { display_name?: string } | undefined)
+      ?.display_name ??
     "";
 
+  const statusTone =
+    artisan?.verification_status === "approved"
+      ? "border-[var(--brand)]/30 bg-[var(--brand-soft)] text-[var(--brand)]"
+      : artisan?.verification_status === "rejected" ||
+          artisan?.verification_status === "suspended"
+        ? "border-[var(--danger)]/35 bg-[var(--danger)]/10 text-[var(--danger)]"
+        : "border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)]";
+
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
       <Header isAuthenticated roleLabel="artisan" />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs sm:p-6">
+      <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+        <div>
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-200 hover:text-gray-900"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to dashboard
           </Link>
-          <div className="mt-3 flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF7F2] text-[#0B6E4F]">
-              <ShieldCheck className="h-5 w-5" />
+        </div>
+
+        <section className="luxury-card p-6 sm:p-8">
+          <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+            01 — VERIFICATION
+          </p>
+          <div className="mt-3 flex items-start gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] text-[var(--brand)]">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h1 className="text-xl font-black tracking-tight text-gray-900 sm:text-2xl">
-                Artisan Verification
+              <h1 className="font-serif-display text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
+                Artisan <span className="italic text-[var(--brand)]">Verification</span>
               </h1>
-              <p className="mt-0.5 text-xs text-gray-500 sm:text-sm">
-                Complete your profile, NIN face match &amp; liveness check, payout setup, and
-                guarantor confirmation. Only approved artisans can go Online.
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                Complete your craft profile, NIN biometric face match &amp; liveness check,
+                Paystack payout setup, and guarantor confirmation. Only approved artisans
+                can go Online.
               </p>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Live verification progress summary if submitted */}
         {artisan ? (
-          <section className="space-y-4 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm sm:p-6">
+          <section className="luxury-card space-y-4 p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-gray-900">
-                Current Verification Status
-              </h2>
+              <div>
+                <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                  DOSSIER STATUS
+                </p>
+                <h2 className="font-serif-display mt-0.5 text-2xl font-semibold text-[var(--ink)]">
+                  Current Verification Progress
+                </h2>
+              </div>
               <span
-                className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${
-                  artisan.verification_status === "approved"
-                    ? "bg-emerald-100 text-emerald-800"
-                    : artisan.verification_status === "rejected" ||
-                        artisan.verification_status === "suspended"
-                      ? "bg-red-100 text-red-800"
-                      : "bg-amber-100 text-amber-800"
-                }`}
+                className={`font-mono-tech rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${statusTone}`}
               >
                 {artisan.verification_status}
               </span>
             </div>
 
             {artisan.rejection_reason ? (
-              <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-800">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 p-4 text-xs text-[var(--danger)]">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="font-bold">Admin review note:</p>
-                  <p className="mt-0.5">{artisan.rejection_reason}</p>
+                  <p className="font-semibold">Admin review note</p>
+                  <p className="mt-0.5 leading-relaxed opacity-90">
+                    {artisan.rejection_reason}
+                  </p>
                 </div>
               </div>
             ) : null}
 
             <div className="grid gap-3 text-xs sm:grid-cols-3">
-              <div className="rounded-xl bg-[#F8FAF9] p-3">
-                <div className="flex items-center gap-1.5 font-semibold text-gray-900">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
                   {verification?.provider_status === "passed" ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0 text-[var(--brand)]"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <Clock className="h-4 w-4 text-amber-600" />
+                    <Clock
+                      className="h-4 w-4 shrink-0 text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
                   )}
                   NIN + Face Match
                 </div>
-                <p className="mt-1 capitalize text-gray-600">
+                <p className="font-mono-tech mt-1.5 text-[11px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
                   {verification?.provider_status ?? "Not checked"}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#F8FAF9] p-3">
-                <div className="flex items-center gap-1.5 font-semibold text-gray-900">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
                   {guarantor?.status === "confirmed" ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0 text-[var(--brand)]"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <Clock className="h-4 w-4 text-amber-600" />
+                    <Clock
+                      className="h-4 w-4 shrink-0 text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
                   )}
                   Guarantor
                 </div>
-                <p className="mt-1 capitalize text-gray-600">
+                <p className="mt-1.5 capitalize text-[var(--ink-muted)]">
                   {guarantor
                     ? `${guarantor.guarantor_name} — ${guarantor.status}`
                     : "Pending"}
                 </p>
                 {guarantor?.confirmed_at ? (
-                  <p className="mt-0.5 text-[10px] text-gray-500">
+                  <p className="font-mono-tech mt-1 text-[10px] text-[var(--ink-muted)]">
                     {formatLagosDateTime(guarantor.confirmed_at)}
                   </p>
                 ) : null}
               </div>
 
-              <div className="rounded-xl bg-[#F8FAF9] p-3">
-                <div className="flex items-center gap-1.5 font-semibold text-gray-900">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
                   {artisan.payout_recipient_code ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0 text-[var(--brand)]"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <Clock className="h-4 w-4 text-amber-600" />
+                    <Clock
+                      className="h-4 w-4 shrink-0 text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
                   )}
                   Payout Setup
                 </div>
-                <p className="mt-1 font-mono text-[11px] text-gray-600">
+                <p className="font-mono-tech mt-1.5 truncate text-[11px] text-[var(--ink-muted)]">
                   {artisan.payout_recipient_code ?? "Pending"}
                 </p>
               </div>

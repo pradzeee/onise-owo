@@ -55,9 +55,12 @@ export function AdminReconciliationClient({
 
   return (
     <div className="space-y-5">
-      <section className="flex flex-wrap items-end gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+      <section className="luxury-card flex flex-wrap items-end justify-between gap-4 p-5 sm:p-6">
         <div>
-          <label htmlFor="rec-date" className="mb-1 block text-xs font-semibold text-gray-700">
+          <label
+            htmlFor="rec-date"
+            className="font-mono-tech mb-1.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]"
+          >
             Africa/Lagos Report Date
           </label>
           <input
@@ -65,115 +68,129 @@ export function AdminReconciliationClient({
             type="date"
             value={reportDate}
             onChange={(e) => setReportDate(e.target.value)}
-            className="min-h-11 rounded-xl border border-gray-300 px-3 text-sm"
+            className="luxury-input font-mono-tech min-h-11 px-3.5 text-sm"
           />
         </div>
         <button
           type="button"
           disabled={busy}
           onClick={handleRunReconciliation}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0B6E4F] px-4 py-2 text-xs font-bold text-white hover:bg-[#08523B] disabled:opacity-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
         >
-          <RefreshCw className={`h-4 w-4 ${busy ? "animate-spin" : ""}`} />
+          <RefreshCw className={`h-4 w-4 ${busy ? "animate-spin" : ""}`} aria-hidden="true" />
           {busy ? "Reconciling with Paystack..." : "Run Daily Reconciliation"}
         </button>
       </section>
 
       {error ? (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+        <div
+          role="alert"
+          className="rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 px-4 py-3 text-xs text-[var(--danger)]"
+        >
           {error}
         </div>
       ) : null}
       {notice ? (
-        <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2] px-4 py-3 text-xs text-[#08523B]">
+        <div className="rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] px-4 py-3 text-xs font-medium text-[var(--brand)]">
           {notice}
         </div>
       ) : null}
 
-      <section className="space-y-3">
+      <section className="space-y-4">
         {reports.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+          <div className="luxury-card p-8 text-center text-sm text-[var(--ink-muted)]">
             No daily reconciliation reports generated yet.
           </div>
         ) : (
-          reports.map((r) => (
-            <article
-              key={r.id}
-              className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-base font-bold text-gray-900">
-                    Date: {r.report_date} (WAT)
-                  </h2>
-                  <p className="text-xs text-gray-500">
-                    Updated {formatLagosDateTime(r.updated_at)}
-                  </p>
-                </div>
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold capitalize ${
-                    r.status === "matched"
-                      ? "bg-emerald-100 text-emerald-800"
-                      : r.status === "discrepancy"
-                        ? "bg-red-100 text-red-800"
-                        : "bg-amber-100 text-amber-800"
-                  }`}
-                >
-                  {r.status === "matched" ? (
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                  ) : (
-                    <ShieldAlert className="h-3.5 w-3.5" />
-                  )}
-                  {r.status.replace("_", " ")}
-                </span>
-              </div>
+          reports.map((r) => {
+            const badgeTone =
+              r.status === "matched"
+                ? "border-[var(--brand)]/30 bg-[var(--brand-soft)] text-[var(--brand)]"
+                : r.status === "discrepancy"
+                  ? "border-[var(--danger)]/35 bg-[var(--danger)]/10 text-[var(--danger)]"
+                  : "border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)]";
 
-              <dl className="grid gap-3 rounded-xl bg-gray-50 p-3.5 text-xs sm:grid-cols-3">
-                <div>
-                  <dt className="text-gray-500">Our DB Paid</dt>
-                  <dd className="mt-0.5 font-bold text-gray-900">
-                    {r.our_paid_count} txns • {formatKoboAsNaira(Number(r.our_paid_total_kobo))}
-                  </dd>
+            return (
+              <article
+                key={r.id}
+                className="luxury-card space-y-4 p-5 sm:p-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="font-serif-display text-2xl font-semibold text-[var(--ink)]">
+                      {r.report_date}{" "}
+                      <span className="font-mono-tech text-xs font-normal uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                        (WAT)
+                      </span>
+                    </h2>
+                    <p className="font-mono-tech mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                      Updated {formatLagosDateTime(r.updated_at)}
+                    </p>
+                  </div>
+                  <span
+                    className={`font-mono-tech inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ${badgeTone}`}
+                  >
+                    {r.status === "matched" ? (
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    {r.status.replace("_", " ")}
+                  </span>
                 </div>
-                <div>
-                  <dt className="text-gray-500">Platform Commission (15%)</dt>
-                  <dd className="mt-0.5 font-bold text-gray-900">
-                    {formatKoboAsNaira(Number(r.our_commission_total_kobo))}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-gray-500">Paystack Settled</dt>
-                  <dd className="mt-0.5 font-bold text-gray-900">
-                    {r.paystack_paid_count} txns •{" "}
-                    {formatKoboAsNaira(Number(r.paystack_paid_total_kobo))}
-                  </dd>
-                </div>
-              </dl>
 
-              {r.status === "discrepancy" ? (
-                <div className="space-y-1 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-900">
-                  {r.missing_in_our_db_refs.length > 0 ? (
-                    <p>
-                      <strong>Missing in our DB:</strong>{" "}
-                      {r.missing_in_our_db_refs.join(", ")}
-                    </p>
-                  ) : null}
-                  {r.missing_in_paystack_refs.length > 0 ? (
-                    <p>
-                      <strong>Missing in Paystack:</strong>{" "}
-                      {r.missing_in_paystack_refs.join(", ")}
-                    </p>
-                  ) : null}
-                  {r.amount_mismatch_refs.length > 0 ? (
-                    <p>
-                      <strong>Amount mismatches:</strong>{" "}
-                      {r.amount_mismatch_refs.join(", ")}
-                    </p>
-                  ) : null}
-                </div>
-              ) : null}
-            </article>
-          ))
+                <dl className="grid gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-xs sm:grid-cols-3">
+                  <div className="rounded-lg border border-[var(--border)]/60 bg-[var(--surface)] p-3.5">
+                    <dt className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                      Our DB Paid ({r.our_paid_count} txns)
+                    </dt>
+                    <dd className="font-mono-tech mt-1.5 text-lg font-bold tabular-nums text-[var(--ink)]">
+                      {formatKoboAsNaira(Number(r.our_paid_total_kobo))}
+                    </dd>
+                  </div>
+                  <div className="rounded-lg border border-[var(--border)]/60 bg-[var(--surface)] p-3.5">
+                    <dt className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                      Platform Commission (15%)
+                    </dt>
+                    <dd className="font-mono-tech mt-1.5 text-lg font-bold tabular-nums text-[var(--accent)]">
+                      {formatKoboAsNaira(Number(r.our_commission_total_kobo))}
+                    </dd>
+                  </div>
+                  <div className="rounded-lg border border-[var(--border)]/60 bg-[var(--surface)] p-3.5">
+                    <dt className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                      Paystack Settled ({r.paystack_paid_count} txns)
+                    </dt>
+                    <dd className="font-mono-tech mt-1.5 text-lg font-bold tabular-nums text-[var(--brand)]">
+                      {formatKoboAsNaira(Number(r.paystack_paid_total_kobo))}
+                    </dd>
+                  </div>
+                </dl>
+
+                {r.status === "discrepancy" ? (
+                  <div className="space-y-1.5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 p-3.5 text-xs text-[var(--danger)]">
+                    {r.missing_in_our_db_refs.length > 0 ? (
+                      <p className="font-mono-tech text-[11px]">
+                        <strong>Missing in our DB:</strong>{" "}
+                        {r.missing_in_our_db_refs.join(", ")}
+                      </p>
+                    ) : null}
+                    {r.missing_in_paystack_refs.length > 0 ? (
+                      <p className="font-mono-tech text-[11px]">
+                        <strong>Missing in Paystack:</strong>{" "}
+                        {r.missing_in_paystack_refs.join(", ")}
+                      </p>
+                    ) : null}
+                    {r.amount_mismatch_refs.length > 0 ? (
+                      <p className="font-mono-tech text-[11px]">
+                        <strong>Amount mismatches:</strong>{" "}
+                        {r.amount_mismatch_refs.join(", ")}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </article>
+            );
+          })
         )}
       </section>
     </div>

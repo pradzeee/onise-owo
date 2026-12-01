@@ -227,15 +227,18 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
   }
 
   return (
-    <section className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+    <section className="luxury-card space-y-4 p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3.5">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
-            <MessageSquare className="h-4 w-4 text-[#0B6E4F]" />
+          <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+            03 — ESCROW &amp; CHAT
+          </span>
+          <h2 className="font-serif-display mt-1 flex items-center gap-2 text-xl font-semibold text-[var(--ink)]">
+            <MessageSquare className="h-4.5 w-4.5 text-[var(--brand)]" />
             In-App Chat with {otherLabel}
           </h2>
-          <p className="mt-0.5 flex items-center gap-1 text-[11px] text-gray-500">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#0B6E4F]" />
+          <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--brand)]" />
             Phone numbers are never shown. Chat closes 7 days after the job ends.
           </p>
         </div>
@@ -245,14 +248,14 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
             type="button"
             onClick={() => loadMessages()}
             title="Refresh chat"
-            className="inline-flex min-h-9 items-center rounded-lg border border-gray-200 px-2.5 text-xs text-gray-600 hover:bg-gray-50"
+            className="inline-flex min-h-9 items-center rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 text-xs text-[var(--ink-muted)] transition hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setShowReport((v) => !v)}
-            className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+            className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-2.5 text-xs font-semibold text-[var(--accent)] transition hover:opacity-90"
           >
             <Flag className="h-3.5 w-3.5" />
             Report
@@ -261,10 +264,10 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
             type="button"
             disabled={busySafety}
             onClick={handleToggleBlock}
-            className={`inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold ${
+            className={`inline-flex min-h-9 items-center gap-1 rounded-xl px-2.5 text-xs font-semibold transition ${
               iBlockedOther
-                ? "border border-gray-300 bg-gray-100 text-gray-800 hover:bg-gray-200"
-                : "border border-red-200 bg-red-50 text-red-700 hover:bg-red-100"
+                ? "border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink)]"
+                : "border border-red-500/30 bg-red-500/10 text-[var(--danger)] hover:bg-red-500/20"
             }`}
           >
             <Ban className="h-3.5 w-3.5" />
@@ -275,8 +278,8 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
 
       {/* 7-day closing window info */}
       {chatStatus?.closes_at ? (
-        <div className="flex items-center gap-1.5 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600">
-          <Clock className="h-3.5 w-3.5 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-xs text-[var(--ink-muted)]">
+          <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
           <span>
             {chatStatus.can_send
               ? `This chat will close on ${formatLagosDateTime(chatStatus.closes_at)}.`
@@ -289,13 +292,13 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
       {showReport ? (
         <form
           onSubmit={handleSubmitReport}
-          className="space-y-3 rounded-xl border border-amber-200 bg-amber-50/60 p-4 text-xs"
+          className="space-y-3 rounded-2xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4 text-xs"
         >
-          <p className="font-bold text-amber-950">Report {otherLabel}</p>
+          <p className="font-bold text-[var(--ink)]">Report {otherLabel}</p>
           <select
             value={reportCategory}
             onChange={(e) => setReportCategory(e.target.value as ReportCategory)}
-            className="min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-xs"
+            className="luxury-input min-h-10 w-full px-3 text-xs"
           >
             {REPORT_CATEGORIES.map((c) => (
               <option key={c.id} value={c.id}>
@@ -310,20 +313,20 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
             value={reportDetails}
             onChange={(e) => setReportDetails(e.target.value)}
             placeholder="Describe what happened so our safety team can investigate..."
-            className="w-full rounded-lg border border-gray-300 bg-white p-2.5 text-xs"
+            className="luxury-input w-full p-2.5 text-xs"
           />
           <div className="flex gap-2">
             <button
               type="submit"
               disabled={busySafety || reportDetails.trim().length < 5}
-              className="min-h-9 rounded-lg bg-amber-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-amber-800 disabled:opacity-50"
+              className="min-h-9 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-white transition hover:opacity-90 disabled:opacity-50"
             >
               Submit Report
             </button>
             <button
               type="button"
               onClick={() => setShowReport(false)}
-              className="min-h-9 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700"
+              className="min-h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)]"
             >
               Cancel
             </button>
@@ -334,22 +337,22 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+          className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-[var(--danger)]"
         >
           {error}
         </div>
       ) : null}
 
       {notice ? (
-        <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2] px-3 py-2 text-xs text-[#08523B]">
+        <div className="rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--brand)]">
           {notice}
         </div>
       ) : null}
 
       {/* Messages thread */}
-      <div className="max-h-80 space-y-2.5 overflow-y-auto rounded-xl border border-gray-100 bg-gray-50 p-3">
+      <div className="max-h-80 space-y-3 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
         {messages.length === 0 ? (
-          <p className="py-6 text-center text-xs text-gray-500">
+          <p className="py-8 text-center text-xs text-[var(--ink-muted)]">
             No messages yet. Say hello to coordinate arrival or clarify job details.
           </p>
         ) : (
@@ -361,15 +364,15 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
                 className={`flex flex-col ${isMine ? "items-end" : "items-start"}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                     isMine
-                      ? "bg-[#0B6E4F] text-white"
-                      : "border border-gray-200 bg-white text-gray-900"
+                      ? "rounded-br-sm bg-[var(--brand)] text-white shadow-xs"
+                      : "rounded-bl-sm border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink)]"
                   }`}
                 >
                   <p className="whitespace-pre-wrap break-words">{msg.body}</p>
                 </div>
-                <span className="mt-0.5 px-1 text-[10px] text-gray-400">
+                <span className="font-mono-tech mt-1 px-1 text-[10px] text-[var(--ink-muted)]">
                   {isMine ? "You" : otherLabel} • {formatLagosDateTime(msg.created_at)}
                 </span>
               </div>
@@ -388,19 +391,19 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Write a message (no phone numbers)..."
-            className="min-h-11 flex-1 rounded-xl border border-gray-300 px-3.5 text-sm focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+            className="luxury-input min-h-11 flex-1 px-3.5 text-sm"
           />
           <button
             type="submit"
             disabled={sending || !draft.trim()}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#0B6E4F] px-4 text-xs font-bold text-white hover:bg-[#08523B] disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
             {sending ? "Sending..." : "Send"}
           </button>
         </form>
       ) : (
-        <div className="rounded-xl bg-gray-100 px-3.5 py-2.5 text-center text-xs text-gray-600">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-center text-xs text-[var(--ink-muted)]">
           {chatStatus?.closed_reason ?? "Chat is currently closed."}
         </div>
       )}

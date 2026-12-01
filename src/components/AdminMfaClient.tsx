@@ -63,40 +63,54 @@ export function AdminMfaClient({ nextPath }: AdminMfaClientProps) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-sm text-gray-500">
-        Checking admin two-step verification...
+      <div className="luxury-card p-8 text-center text-sm text-[var(--ink-muted)]">
+        <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
+          01 — ADMIN SECURITY
+        </p>
+        <p className="mt-2">Checking admin two-step verification...</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-      <div className="flex items-start gap-3">
-        <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#0B6E4F]" />
-        <div>
-          <h1 className="text-lg font-extrabold text-gray-900">
-            Admin Two-Step Verification
-          </h1>
-          <p className="mt-1 text-xs leading-relaxed text-gray-600">
-            {enrolled
-              ? "Enter the current 6-digit code from your authenticator app to unlock the admin dashboard for 4 hours."
-              : "First-time setup: add the secret key below into Google Authenticator, Authy, or 1Password, then enter the 6-digit code it generates."}
-          </p>
+    <section className="luxury-card space-y-6 p-6 sm:p-8">
+      <div>
+        <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+          01 — ADMIN SECURITY
+        </p>
+        <div className="mt-3 flex items-start gap-3.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] text-[var(--brand)]">
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h1 className="font-serif-display text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
+              Two-Step <span className="italic text-[var(--brand)]">Verification</span>
+            </h1>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+              {enrolled
+                ? "Enter the current 6-digit TOTP code from your authenticator app to unlock the admin console for 4 hours."
+                : "First-time setup: add the secret key below into Google Authenticator, Authy, or 1Password, then enter the 6-digit code it generates."}
+            </p>
+          </div>
         </div>
       </div>
 
       {!enrolled && setupSecret ? (
-        <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950">
-          <p className="font-bold">Authenticator Setup Key (Base32):</p>
-          <p className="rounded-lg bg-white px-3 py-2 font-mono text-sm font-bold tracking-wider text-gray-900 break-all">
+        <div className="space-y-2.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4 text-xs text-[var(--ink)]">
+          <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+            Authenticator Setup Key (Base32)
+          </p>
+          <p className="font-mono-tech rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-bold tracking-wider text-[var(--ink)] break-all">
             {setupSecret}
           </p>
           {otpAuthUri ? (
             <details className="pt-1">
-              <summary className="cursor-pointer font-semibold underline">
+              <summary className="cursor-pointer font-semibold text-[var(--accent)] underline">
                 Show otpauth:// URI
               </summary>
-              <p className="mt-1 break-all font-mono text-[11px]">{otpAuthUri}</p>
+              <p className="font-mono-tech mt-1.5 break-all text-[11px] text-[var(--ink-muted)]">
+                {otpAuthUri}
+              </p>
             </details>
           ) : null}
         </div>
@@ -105,36 +119,48 @@ export function AdminMfaClient({ nextPath }: AdminMfaClientProps) {
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700"
+          className="rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 px-4 py-3 text-xs text-[var(--danger)]"
         >
           {error}
         </div>
       ) : null}
 
       <form onSubmit={handleVerify} className="space-y-4">
-        <div className="relative flex items-center">
-          <KeyRound className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#0B6E4F]" />
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            required
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-            placeholder="000000"
-            className="min-h-12 w-full rounded-xl border border-gray-300 pl-10 pr-4 text-center font-mono text-xl font-bold tracking-[0.35em]"
-          />
+        <div>
+          <label
+            htmlFor="admin-totp-code"
+            className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+          >
+            6-digit authenticator code
+          </label>
+          <div className="relative flex items-center">
+            <KeyRound
+              className="pointer-events-none absolute left-3.5 h-4 w-4 text-[var(--brand)]"
+              aria-hidden="true"
+            />
+            <input
+              id="admin-totp-code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              required
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              placeholder="000000"
+              className="luxury-input font-mono-tech min-h-12 w-full pl-10 pr-4 text-center text-xl font-bold tracking-[0.35em]"
+            />
+          </div>
         </div>
 
         <button
           type="submit"
           disabled={submitting || code.length !== 6}
-          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-3 text-sm font-bold text-white hover:bg-[#08523B] disabled:opacity-60"
+          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55"
         >
-          {submitting ? "Verifying..." : "Verify & Unlock Admin Dashboard"}
+          {submitting ? "Verifying..." : "Verify & Unlock Admin Console"}
         </button>
       </form>
-    </div>
+    </section>
   );
 }

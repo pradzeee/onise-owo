@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   AlertTriangle,
+  Check,
   CheckCircle2,
   Clock,
   KeyRound,
@@ -57,6 +58,40 @@ const STATUS_LABELS: Record<string, string> = {
   disputed: "Disputed",
   refunded: "Refunded",
 };
+
+const LIFECYCLE_STEPS = [
+  { key: "requested", label: "Dispatch" },
+  { key: "accepted", label: "Accepted" },
+  { key: "quoted", label: "Quoted" },
+  { key: "arrival", label: "Arrival" },
+  { key: "in_progress", label: "Active" },
+  { key: "completed", label: "Escrow" },
+  { key: "confirmed", label: "Confirmed" },
+] as const;
+
+function getStepperIndex(status: string): number {
+  switch (status) {
+    case "requested":
+      return 0;
+    case "accepted":
+      return 1;
+    case "quoted":
+    case "quote_accepted":
+      return 2;
+    case "en_route":
+    case "arrived":
+      return 3;
+    case "in_progress":
+      return 4;
+    case "completed":
+    case "paid":
+      return 5;
+    case "confirmed":
+      return 6;
+    default:
+      return -1;
+  }
+}
 
 export function JobDetailClient({ jobId }: { jobId: string }) {
   const [data, setData] = useState<JobPayload | null>(null);
@@ -166,7 +201,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+      <div className="luxury-card p-8 text-center font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
         Loading job details...
       </div>
     );
@@ -174,7 +209,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
   if (!data) {
     return (
-      <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700">
+      <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-6 text-center text-sm font-medium text-[var(--danger)]">
         {error ?? "Job not found."}
       </div>
     );
@@ -221,49 +256,101 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
       ? Math.min(Math.max(Math.floor((job.accepted_amount_kobo ?? 0) / 10), 100_000), 500_000)
       : 0;
 
+  const stepperIndex = getStepperIndex(job.status);
+
   return (
     <div className="space-y-5">
-      {/* Header status card */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+      {/* Header status card + Progress Stepper */}
+      <section className="luxury-card p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span className="inline-block rounded-full bg-[#EBF7F2] px-2.5 py-0.5 text-xs font-bold capitalize text-[#08523B]">
+            <span className="inline-flex items-center rounded-full border border-[var(--brand)]/25 bg-[var(--brand-soft)] px-3 py-0.5 text-xs font-bold capitalize text-[var(--brand)]">
               {job.trade.replace("_", " ")}
             </span>
-            <h1 className="mt-1.5 text-xl font-extrabold text-gray-900">
+            <h1 className="font-serif-display mt-2.5 text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
               {STATUS_LABELS[job.status] ?? job.status}
             </h1>
-            <p className="mt-0.5 text-xs text-gray-500">
+            <p className="font-mono-tech mt-1.5 text-[11px] text-[var(--ink-muted)]">
               Created {formatLagosDateTime(job.created_at)} • Area: {job.approx_area_label}
             </p>
           </div>
           <button
             type="button"
             onClick={() => loadJob()}
-            className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
           </button>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-gray-800">{job.description}</p>
+        {/* Progress Stepper */}
+        {stepperIndex >= 0 ? (
+          <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-4 sm:px-4">
+            <div className="grid grid-cols-7 gap-1">
+              {LIFECYCLE_STEPS.map((step, idx) => {
+                const isDone = idx < stepperIndex || (idx === 6 && stepperIndex === 6);
+                const isCurrent = idx === stepperIndex && stepperIndex < 6;
+                return (
+                  <div key={step.key} className="relative flex flex-col items-center">
+                    {idx < LIFECYCLE_STEPS.length - 1 ? (
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-3 left-1/2 h-0.5 w-full ${
+                          idx < stepperIndex ? "bg-[var(--brand)]" : "bg-[var(--border)]"
+                        }`}
+                      />
+                    ) : null}
+                    <span
+                      className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-bold transition ${
+                        isDone
+                          ? "border-[var(--brand)] bg-[var(--brand)] text-white"
+                          : isCurrent
+                            ? "border-[var(--brand)] bg-[var(--surface)] text-[var(--brand)] ring-4 ring-[var(--brand-soft)]"
+                            : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]"
+                      }`}
+                    >
+                      {isDone ? <Check className="h-3 w-3" /> : idx + 1}
+                    </span>
+                    <span
+                      className={`font-mono-tech mt-1.5 text-center text-[9px] font-medium uppercase tracking-[0.06em] ${
+                        isDone || isCurrent
+                          ? "text-[var(--ink)]"
+                          : "text-[var(--ink-muted)]"
+                      }`}
+                    >
+                      {step.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
+        <p className="mt-4 text-sm leading-relaxed text-[var(--ink)]">{job.description}</p>
 
         {/* Wave dispatch status */}
         {job.status === "requested" ? (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
-            <Clock className="h-4 w-4 shrink-0 text-amber-700" />
+          <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-3.5 text-xs text-[var(--ink)]">
+            <Clock className="h-4 w-4 shrink-0 text-[var(--accent)]" />
             <span>
               {job.dispatch_mode === "nearest_3"
                 ? `Nearest-3 dispatch: Round ${job.dispatch_round} of 3`
                 : "Direct artisan request"}{" "}
-              {secondsToRoundEnd !== null ? `• ${secondsToRoundEnd}s remaining in this round` : ""}
+              {secondsToRoundEnd !== null ? (
+                <span className="font-mono-tech font-semibold text-[var(--accent)]">
+                  • {secondsToRoundEnd}s remaining in this round
+                </span>
+              ) : (
+                ""
+              )}
             </span>
           </div>
         ) : null}
 
         {job.status === "expired" ? (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-800">
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-[var(--danger)]">
             <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
               No artisan accepted after {job.dispatch_round} round(s), so this request
@@ -273,11 +360,16 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
         ) : null}
 
         {job.status === "cancelled" ? (
-          <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-xs text-gray-700">
-            <strong>Job cancelled</strong> at {formatLagosDateTime(job.cancelled_at)}.
+          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 text-xs text-[var(--ink-muted)]">
+            <strong className="text-[var(--ink)]">Job cancelled</strong> at{" "}
+            <span className="font-mono-tech">{formatLagosDateTime(job.cancelled_at)}</span>.
             {job.cancel_fee_kobo > 0 ? (
-              <span className="ml-1 font-semibold text-red-700">
-                Cancellation fee applied: {formatKoboAsNaira(job.cancel_fee_kobo)}.
+              <span className="ml-1 font-semibold text-[var(--danger)]">
+                Cancellation fee applied:{" "}
+                <span className="font-mono-tech">
+                  {formatKoboAsNaira(job.cancel_fee_kobo)}
+                </span>
+                .
               </span>
             ) : (
               <span className="ml-1">No cancellation fee.</span>
@@ -287,14 +379,14 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
         {/* Job Photos */}
         {photoUrls.length > 0 ? (
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mt-4 grid grid-cols-3 gap-2.5">
             {photoUrls.map((url, idx) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={idx}
                 src={url}
                 alt={`Job photo ${idx + 1}`}
-                className="h-24 w-full rounded-xl border border-gray-200 object-cover sm:h-32"
+                className="h-24 w-full rounded-xl border border-[var(--border)] object-cover sm:h-32"
               />
             ))}
           </div>
@@ -304,34 +396,40 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-[var(--danger)]"
         >
           {error}
         </div>
       ) : null}
 
       {notice ? (
-        <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2] px-4 py-3 text-sm text-[#08523B]">
+        <div className="rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] px-4 py-3 text-sm font-medium text-[var(--brand)]">
           {notice}
         </div>
       ) : null}
 
       {/* Invited Artisan Accept/Decline Card */}
       {viewerRole === "invited_artisan" ? (
-        <section className="rounded-2xl border-2 border-[#0B6E4F] bg-white p-5 shadow-sm">
-          <h2 className="text-base font-bold text-gray-900">Incoming Job Request</h2>
-          <p className="mt-1 text-xs text-gray-600">
-            General area: <strong>{job.approx_area_label}</strong>. The exact street
-            address is revealed immediately after you accept. First artisan to accept wins!
+        <section className="luxury-card border-2 border-[var(--brand)] p-5 sm:p-6">
+          <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--brand)]">
+            INCOMING DISPATCH
+          </span>
+          <h2 className="font-serif-display mt-1 text-xl font-semibold text-[var(--ink)]">
+            Incoming Job Request
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+            General area: <strong className="text-[var(--ink)]">{job.approx_area_label}</strong>.
+            The exact street address is revealed immediately after you accept. First artisan
+            to accept wins!
           </p>
 
           {myRequest?.status === "taken" ? (
-            <div className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">
+            <div className="mt-3 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-3 text-sm font-semibold text-[var(--accent)]">
               This job has already been taken by another artisan.
             </div>
           ) : myRequest?.status === "declined" || myRequest?.status === "expired" ? (
-            <div className="mt-3 rounded-xl bg-gray-100 p-3 text-sm text-gray-700 capitalize">
-              Request status: <strong>{myRequest.status}</strong>.
+            <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-sm capitalize text-[var(--ink-muted)]">
+              Request status: <strong className="text-[var(--ink)]">{myRequest.status}</strong>.
             </div>
           ) : job.status === "requested" ? (
             <div className="mt-4 flex gap-3">
@@ -347,7 +445,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     }
                   })
                 }
-                className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-3 text-sm font-bold text-white hover:bg-[#08523B] disabled:opacity-50"
+                className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
               >
                 {busy === "accept" ? "Accepting..." : "Accept Job Now"}
               </button>
@@ -359,7 +457,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     setNotice("Request declined.");
                   })
                 }
-                className="min-h-12 rounded-xl border border-gray-300 px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                className="min-h-12 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)] disabled:opacity-50"
               >
                 Decline
               </button>
@@ -370,22 +468,23 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
       {/* Exact Address (ONLY visible to customer OR accepted artisan!) */}
       {exactAddress ? (
-        <section className="rounded-2xl border border-emerald-200 bg-[#EBF7F2]/60 p-4">
-          <div className="flex items-start gap-2.5">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6E4F]" />
+        <section className="rounded-2xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] p-4 sm:p-5">
+          <div className="flex items-start gap-3">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" />
             <div className="text-xs">
-              <p className="font-bold text-[#08523B]">
+              <p className="font-bold text-[var(--brand)]">
                 Exact Job Address{" "}
                 {viewerRole === "customer" && !job.artisan_id
                   ? "(Hidden from artisans until accepted)"
                   : "(Unlocked after acceptance)"}
               </p>
-              <p className="mt-1 text-sm font-semibold text-gray-900">
+              <p className="mt-1 text-sm font-semibold text-[var(--ink)]">
                 {exactAddress.exact_address}
               </p>
               {artisanSummary ? (
-                <p className="mt-1 text-xs text-gray-600">
-                  Assigned verified artisan: <strong>{artisanSummary.full_name}</strong> (
+                <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                  Assigned verified artisan:{" "}
+                  <strong className="text-[var(--ink)]">{artisanSummary.full_name}</strong> (
                   {artisanSummary.work_area})
                 </p>
               ) : null}
@@ -396,18 +495,19 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
       {/* 4-Digit Start Code: Customer sees code; Artisan enters on arrival */}
       {viewerRole === "customer" && customerStartCode && isActiveJob ? (
-        <section className="rounded-2xl border-2 border-[#0B6E4F] bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between gap-3">
+        <section className="luxury-card border-2 border-[var(--brand)]/60 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-[#0B6E4F]">
-                4-Digit Start Code
+              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
+                4-DIGIT START CODE
               </p>
-              <p className="mt-1 text-xs text-gray-600">
-                Give this code to your artisan <strong>only when they arrive</strong> so
-                they can start the job.
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                Share this verification code with your artisan{" "}
+                <strong className="text-[var(--ink)]">only when they arrive</strong> so they
+                can start the job.
               </p>
             </div>
-            <div className="rounded-xl bg-[#EBF7F2] px-4 py-2.5 font-mono text-2xl font-extrabold tracking-[0.25em] text-[#08523B]">
+            <div className="font-mono-tech rounded-2xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] px-5 py-3 text-2xl font-extrabold tracking-[0.28em] text-[var(--brand)]">
               {customerStartCode}
             </div>
           </div>
@@ -415,12 +515,12 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
       ) : null}
 
       {viewerRole === "artisan" && job.status === "arrived" ? (
-        <section className="rounded-2xl border-2 border-[#0B6E4F] bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
-            <KeyRound className="h-4 w-4 text-[#0B6E4F]" />
+        <section className="luxury-card border-2 border-[var(--brand)]/60 p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 text-base font-bold text-[var(--ink)]">
+            <KeyRound className="h-4 w-4 text-[var(--brand)]" />
             Enter Customer&apos;s 4-Digit Start Code
           </h2>
-          <p className="mt-1 text-xs text-gray-600">
+          <p className="mt-1 text-xs text-[var(--ink-muted)]">
             Ask the customer for the 4-digit code shown on their screen to start work.
           </p>
           <form
@@ -436,7 +536,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                 },
               );
             }}
-            className="mt-3 flex gap-2"
+            className="mt-3.5 flex gap-2.5"
           >
             <input
               type="text"
@@ -448,12 +548,12 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                 setStartCodeInput(e.target.value.replace(/\D/g, "").slice(0, 4))
               }
               placeholder="1234"
-              className="min-h-12 w-36 rounded-xl border border-gray-300 text-center font-mono text-xl font-bold tracking-[0.3em]"
+              className="luxury-input font-mono-tech min-h-12 w-36 text-center text-xl font-bold tracking-[0.3em]"
             />
             <button
               type="submit"
               disabled={busy !== null || startCodeInput.length !== 4}
-              className="min-h-12 flex-1 rounded-xl bg-[#0B6E4F] px-4 text-sm font-bold text-white hover:bg-[#08523B] disabled:opacity-50"
+              className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
             >
               {busy === "start" ? "Checking..." : "Verify & Start Job"}
             </button>
@@ -463,11 +563,18 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
       {/* Quotes Section */}
       {(viewerRole === "customer" || viewerRole === "artisan") && job.artisan_id ? (
-        <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-gray-900">Quotes (Nigerian Naira)</h2>
+        <section className="luxury-card space-y-4 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+                QUOTE LEDGER
+              </span>
+              <h2 className="font-serif-display mt-0.5 text-xl font-semibold text-[var(--ink)]">
+                Quotes (Nigerian Naira)
+              </h2>
+            </div>
             {job.accepted_amount_kobo ? (
-              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              <span className="font-mono-tech rounded-full border border-[var(--brand)]/25 bg-[var(--brand-soft)] px-3.5 py-1 text-xs font-bold text-[var(--brand)]">
                 Agreed: {formatKoboAsNaira(job.accepted_amount_kobo)}
               </span>
             ) : null}
@@ -475,17 +582,19 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
           {/* Customer accepts/declines pending quote */}
           {viewerRole === "customer" && pendingQuote ? (
-            <div className="rounded-xl border-2 border-amber-300 bg-amber-50/70 p-4">
-              <p className="text-xs font-semibold text-amber-900">
-                Pending quote from artisan:
+            <div className="rounded-2xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-4 sm:p-5">
+              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                Pending quote from artisan
               </p>
-              <p className="mt-1 text-2xl font-extrabold text-gray-900">
+              <p className="font-mono-tech mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
                 {formatKoboAsNaira(pendingQuote.amount_kobo)}
               </p>
               {pendingQuote.notes ? (
-                <p className="mt-1 text-xs text-gray-700">{pendingQuote.notes}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  {pendingQuote.notes}
+                </p>
               ) : null}
-              <div className="mt-3 flex gap-2.5">
+              <div className="mt-4 flex gap-2.5">
                 <button
                   type="button"
                   disabled={busy !== null}
@@ -497,7 +606,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                       () => setNotice("Quote accepted! Your artisan can now head over."),
                     )
                   }
-                  className="min-h-11 flex-1 rounded-xl bg-[#0B6E4F] px-4 text-xs font-bold text-white hover:bg-[#08523B] disabled:opacity-50"
+                  className="min-h-11 flex-1 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
                 >
                   Accept Quote
                 </button>
@@ -512,7 +621,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                       () => setNotice("Quote declined. The artisan can send a revised quote."),
                     )
                   }
-                  className="min-h-11 rounded-xl border border-gray-300 bg-white px-4 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                  className="min-h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)] disabled:opacity-50"
                 >
                   Decline
                 </button>
@@ -540,9 +649,9 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                   },
                 );
               }}
-              className="space-y-3 rounded-xl bg-gray-50 p-4"
+              className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4"
             >
-              <p className="text-xs font-semibold text-gray-800">
+              <p className="text-xs font-semibold text-[var(--ink)]">
                 {quotes.length > 0
                   ? "Need to change the price? Send a new quote (replaces the old one and requires customer acceptance)."
                   : "Send your quote in Naira:"}
@@ -555,7 +664,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                   value={quoteNaira}
                   onChange={(e) => setQuoteNaira(e.target.value)}
                   placeholder="Amount in Naira (e.g. 15000)"
-                  className="min-h-11 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold"
+                  className="luxury-input font-mono-tech min-h-11 px-3.5 text-sm font-semibold"
                 />
                 <input
                   type="text"
@@ -563,13 +672,13 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                   value={quoteNotes}
                   onChange={(e) => setQuoteNotes(e.target.value)}
                   placeholder="Optional breakdown (parts, labour)"
-                  className="min-h-11 rounded-xl border border-gray-300 bg-white px-3 text-sm"
+                  className="luxury-input min-h-11 px-3.5 text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busy !== null || !quoteNaira.trim()}
-                className="min-h-11 w-full rounded-xl bg-[#0B6E4F] px-4 text-xs font-bold text-white hover:bg-[#08523B] disabled:opacity-50 sm:w-auto"
+                className="min-h-11 w-full rounded-xl bg-[var(--brand)] px-5 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50 sm:w-auto"
               >
                 {busy === "quote" ? "Sending quote..." : "Send Quote"}
               </button>
@@ -578,23 +687,25 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
           {/* Quote History */}
           {quotes.length > 0 ? (
-            <ul className="divide-y divide-gray-100 text-xs">
+            <ul className="divide-y divide-[var(--border)] text-xs">
               {quotes.map((q) => (
-                <li key={q.id} className="flex items-center justify-between py-2">
+                <li key={q.id} className="flex items-center justify-between gap-3 py-2.5">
                   <div>
-                    <span className="font-bold text-gray-900">
+                    <span className="font-mono-tech font-bold text-[var(--ink)]">
                       {formatKoboAsNaira(q.amount_kobo)}
                     </span>
-                    {q.notes ? <span className="ml-2 text-gray-600">{q.notes}</span> : null}
+                    {q.notes ? (
+                      <span className="ml-2 text-[var(--ink-muted)]">{q.notes}</span>
+                    ) : null}
                   </div>
-                  <span className="rounded bg-gray-100 px-2 py-0.5 font-semibold capitalize text-gray-700">
+                  <span className="font-mono-tech rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                     {q.status}
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-gray-500">No quotes sent yet.</p>
+            <p className="text-xs text-[var(--ink-muted)]">No quotes sent yet.</p>
           )}
         </section>
       ) : null}
@@ -602,8 +713,11 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
       {/* Artisan Job Progress Controls */}
       {viewerRole === "artisan" &&
       ["quote_accepted", "paid", "en_route", "in_progress"].includes(job.status) ? (
-        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <h2 className="text-sm font-bold text-gray-900">Update Job Progress</h2>
+        <section className="luxury-card p-5 sm:p-6">
+          <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+            FIELD ACTION
+          </span>
+          <h2 className="mt-1 text-sm font-bold text-[var(--ink)]">Update Job Progress</h2>
           <div className="mt-3 flex flex-wrap gap-3">
             {job.status === "quote_accepted" || job.status === "paid" ? (
               <button
@@ -617,7 +731,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     () => setNotice("Marked as En Route. Customer notified."),
                   )
                 }
-                className="min-h-12 flex-1 rounded-xl bg-[#0B6E4F] px-4 text-sm font-bold text-white hover:bg-[#08523B]"
+                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)]"
               >
                 I&apos;m En Route
               </button>
@@ -638,7 +752,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                       ),
                   )
                 }
-                className="min-h-12 flex-1 rounded-xl bg-[#0B6E4F] px-4 text-sm font-bold text-white hover:bg-[#08523B]"
+                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)]"
               >
                 I Have Arrived
               </button>
@@ -656,7 +770,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     () => setNotice("Job marked Completed!"),
                   )
                 }
-                className="min-h-12 flex-1 rounded-xl bg-[#0B6E4F] px-4 text-sm font-bold text-white hover:bg-[#08523B]"
+                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)]"
               >
                 Mark Job Completed
               </button>
@@ -667,7 +781,11 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
 
       {/* Safety Bar: Share Job, SOS, and Cancel (with Terms cancel fee rule) */}
       {(viewerRole === "customer" || viewerRole === "artisan") && isActiveJob ? (
-        <section className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section className="luxury-card space-y-3.5 p-5 sm:p-6">
+          <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+            SAFETY &amp; DISPATCH CONTROLS
+          </span>
+
           <div className="flex flex-wrap gap-2.5">
             {viewerRole === "customer" ? (
               <button
@@ -681,9 +799,9 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     });
                   })
                 }
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-xs font-bold text-gray-800 hover:bg-gray-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-bold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)]"
               >
-                <Share2 className="h-4 w-4 text-[#0B6E4F]" />
+                <Share2 className="h-4 w-4 text-[var(--brand)]" />
                 Share job
               </button>
             ) : null}
@@ -705,7 +823,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                   });
                 })
               }
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-700"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-red-700"
             >
               <AlertTriangle className="h-4 w-4" />
               SOS Emergency
@@ -715,7 +833,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
               <button
                 type="button"
                 onClick={() => setShowCancelBox((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-700 hover:bg-red-100"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs font-bold text-[var(--danger)] transition hover:bg-red-500/20"
               >
                 Cancel job
               </button>
@@ -723,15 +841,17 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
           </div>
 
           {shareResult ? (
-            <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2] p-3.5 text-xs text-[#08523B]">
-              <p className="font-bold flex items-center gap-1.5">
+            <div className="rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] p-3.5 text-xs text-[var(--ink)]">
+              <p className="flex items-center gap-1.5 font-bold text-[var(--brand)]">
                 <CheckCircle2 className="h-4 w-4" />
                 Live safety tracking link created
               </p>
               {shareResult.smsSentTo ? (
-                <p className="mt-1">SMS link sent to {shareResult.smsSentTo}.</p>
+                <p className="mt-1 text-[var(--ink-muted)]">
+                  SMS link sent to {shareResult.smsSentTo}.
+                </p>
               ) : (
-                <p className="mt-1">
+                <p className="mt-1 text-[var(--ink-muted)]">
                   Save a Trusted Contact on your dashboard to auto-send SMS next time.
                 </p>
               )}
@@ -739,7 +859,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                 href={shareResult.shareUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1.5 block break-all font-mono underline"
+                className="font-mono-tech mt-2 block break-all text-[11px] text-[var(--brand)] underline"
               >
                 {shareResult.shareUrl}
               </a>
@@ -747,12 +867,12 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
           ) : null}
 
           {sosModal ? (
-            <div className="space-y-3 rounded-xl border-2 border-red-400 bg-red-50 p-4 text-xs text-red-950">
-              <p className="flex items-center gap-1.5 text-sm font-extrabold text-red-800">
+            <div className="space-y-3 rounded-xl border-2 border-red-500/50 bg-red-500/10 p-4 text-xs text-[var(--ink)]">
+              <p className="flex items-center gap-1.5 text-sm font-extrabold text-[var(--danger)]">
                 <ShieldAlert className="h-4 w-4" />
                 Emergency SOS Actions
               </p>
-              <p>
+              <p className="text-[var(--ink-muted)]">
                 {sosModal.alertedTrustedContact
                   ? `An urgent SOS SMS has been sent to ${sosModal.trustedContactName}.`
                   : "Call Nigeria Emergency 112 immediately if you are in danger."}
@@ -760,7 +880,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
               <div className="flex flex-wrap gap-2">
                 <a
                   href={`tel:${sosModal.emergencyNumber}`}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-red-700 px-4 py-2 text-xs font-bold text-white"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700"
                 >
                   <PhoneCall className="h-4 w-4" />
                   Call 112 Now
@@ -768,7 +888,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                 {sosModal.trustedContactPhone ? (
                   <a
                     href={`tel:${sosModal.trustedContactPhone}`}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-red-300 bg-white px-4 py-2 text-xs font-bold text-red-800"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-red-500/35 bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--danger)]"
                   >
                     <PhoneCall className="h-4 w-4" />
                     Call {sosModal.trustedContactName ?? "Trusted Contact"}
@@ -779,8 +899,8 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
           ) : null}
 
           {showCancelBox && canCancel ? (
-            <div className="space-y-3 rounded-xl border border-red-200 bg-red-50/50 p-4 text-xs">
-              <p className="font-bold text-gray-900">
+            <div className="space-y-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-xs">
+              <p className="font-bold text-[var(--ink)]">
                 {estimatedCustomerCancelFeeKobo > 0
                   ? `Cancellation fee notice: Because the artisan is already ${job.status.replace("_", " ")}, a cancellation fee of ${formatKoboAsNaira(estimatedCustomerCancelFeeKobo)} applies under our Terms.`
                   : "Free cancellation: No cancellation fee applies at this stage."}
@@ -790,7 +910,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}
                 placeholder="Optional reason for cancelling"
-                className="min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-xs"
+                className="luxury-input min-h-10 w-full px-3 text-xs"
               />
               <div className="flex gap-2">
                 <button
@@ -807,14 +927,14 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                       },
                     )
                   }
-                  className="min-h-10 rounded-lg bg-red-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-700"
+                  className="min-h-10 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-red-700"
                 >
                   Confirm Cancellation
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowCancelBox(false)}
-                  className="min-h-10 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700"
+                  className="min-h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)]"
                 >
                   Keep job
                 </button>

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Camera, MapPin, Navigation, ShieldCheck, Users } from "lucide-react";
+import { Camera, Lock, MapPin, Navigation, ShieldCheck, Users } from "lucide-react";
 import { TRADES, type ArtisanTrade, type DispatchMode } from "@/lib/constants";
 const MAX_JOB_PHOTOS = 3;
 import {
@@ -151,30 +151,33 @@ export function CreateJobForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
-    >
-      {/* Dispatch mode */}
-      <div className="space-y-2.5">
-        <label className="block text-sm font-bold text-gray-900">
-          How should we send this request?
-        </label>
+    <form onSubmit={handleSubmit} className="luxury-card space-y-6 p-5 sm:p-7">
+      {/* Step 1: Dispatch mode */}
+      <div className="space-y-3">
+        <div>
+          <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+            STEP 01 • DISPATCH MODE
+          </span>
+          <label className="mt-1 block text-sm font-bold text-[var(--ink)]">
+            How should we send this request?
+          </label>
+        </div>
+
         <div className="grid gap-3 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => setDispatchMode("nearest_3")}
-            className={`rounded-xl border-2 p-3.5 text-left transition ${
+            className={`rounded-2xl border p-4 text-left transition ${
               dispatchMode === "nearest_3"
-                ? "border-[#0B6E4F] bg-[#EBF7F2]/60"
-                : "border-gray-200 hover:border-gray-300"
+                ? "border-[var(--brand)] bg-[var(--brand-soft)] ring-1 ring-[var(--brand)]/30"
+                : "border-[var(--border)] bg-[var(--surface-subtle)] hover:border-[var(--brand)]/40 hover:bg-[var(--surface-elevated)]"
             }`}
           >
-            <div className="flex items-center gap-2 font-bold text-sm text-gray-900">
-              <Users className="h-4 w-4 text-[#0B6E4F]" />
+            <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
+              <Users className="h-4 w-4 text-[var(--brand)]" />
               Nearest 3 verified artisans
             </div>
-            <p className="mt-1 text-xs text-gray-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
               Sends to 3 nearby Online artisans at once (60s per round, up to 3 rounds).
               First to accept wins.
             </p>
@@ -184,17 +187,17 @@ export function CreateJobForm({
             <button
               type="button"
               onClick={() => setDispatchMode("direct")}
-              className={`rounded-xl border-2 p-3.5 text-left transition ${
+              className={`rounded-2xl border p-4 text-left transition ${
                 dispatchMode === "direct"
-                  ? "border-[#0B6E4F] bg-[#EBF7F2]/60"
-                  : "border-gray-200 hover:border-gray-300"
+                  ? "border-[var(--brand)] bg-[var(--brand-soft)] ring-1 ring-[var(--brand)]/30"
+                  : "border-[var(--border)] bg-[var(--surface-subtle)] hover:border-[var(--brand)]/40 hover:bg-[var(--surface-elevated)]"
               }`}
             >
-              <div className="flex items-center gap-2 font-bold text-sm text-gray-900">
-                <ShieldCheck className="h-4 w-4 text-[#0B6E4F]" />
+              <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
+                <ShieldCheck className="h-4 w-4 text-[var(--brand)]" />
                 Direct: {targetArtisanName ?? "Selected artisan"}
               </div>
-              <p className="mt-1 text-xs text-gray-600">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
                 Send this request exclusively to the verified artisan you picked.
               </p>
             </button>
@@ -202,51 +205,68 @@ export function CreateJobForm({
         </div>
       </div>
 
-      {/* Trade */}
-      <div>
-        <label htmlFor="job-trade" className="mb-1 block text-sm font-semibold text-gray-800">
-          Trade needed
-        </label>
-        <select
-          id="job-trade"
-          value={trade}
-          disabled={dispatchMode === "direct" && Boolean(targetArtisanId)}
-          onChange={(e) => setTrade(e.target.value as ArtisanTrade)}
-          className="min-h-12 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-base disabled:bg-gray-100"
+      {/* Step 2: Trade & Description */}
+      <div className="space-y-4 border-t border-[var(--border)] pt-5">
+        <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+          STEP 02 • TRADE &amp; SCOPE
+        </span>
+
+        <div>
+          <label
+            htmlFor="job-trade"
+            className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+          >
+            Trade needed
+          </label>
+          <select
+            id="job-trade"
+            value={trade}
+            disabled={dispatchMode === "direct" && Boolean(targetArtisanId)}
+            onChange={(e) => setTrade(e.target.value as ArtisanTrade)}
+            className="luxury-input min-h-12 w-full px-3.5 text-sm font-medium disabled:opacity-60"
+          >
+            {TRADES.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="job-desc"
+            className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+          >
+            What do you need done?
+          </label>
+          <textarea
+            id="job-desc"
+            rows={3}
+            required
+            maxLength={1000}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="e.g. Kitchen sink pipe is leaking under the cabinet and needs a replacement trap and seal."
+            className="luxury-input w-full p-3.5 text-sm leading-relaxed"
+          />
+        </div>
+      </div>
+
+      {/* Step 3: Up to 3 Photos (EXIF stripped + compressed <= 300 KB) */}
+      <div className="space-y-2 border-t border-[var(--border)] pt-5">
+        <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+          STEP 03 • EVIDENCE PHOTOS
+        </span>
+        <label
+          htmlFor="job-photos"
+          className="block text-xs font-semibold text-[var(--ink)]"
         >
-          {TRADES.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Description */}
-      <div>
-        <label htmlFor="job-desc" className="mb-1 block text-sm font-semibold text-gray-800">
-          What do you need done?
-        </label>
-        <textarea
-          id="job-desc"
-          rows={3}
-          required
-          maxLength={1000}
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="e.g. Kitchen sink pipe is leaking under the cabinet and needs a replacement trap and seal."
-          className="w-full rounded-xl border border-gray-300 p-3.5 text-sm focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
-        />
-      </div>
-
-      {/* Up to 3 Photos (EXIF stripped + compressed <= 300 KB) */}
-      <div>
-        <label htmlFor="job-photos" className="mb-1 block text-sm font-semibold text-gray-800">
           Photos (optional, up to {MAX_JOB_PHOTOS})
         </label>
-        <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 px-3.5 py-3 text-sm text-gray-700 hover:bg-gray-100">
-          <span className="flex items-center gap-2 truncate">
-            <Camera className="h-4 w-4 shrink-0 text-[#0B6E4F]" />
+        <label className="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-xs text-[var(--ink-muted)] transition hover:border-[var(--brand)]/50 hover:bg-[var(--surface-elevated)]">
+          <span className="flex min-w-0 items-center gap-2.5">
+            <Camera className="h-4 w-4 shrink-0 text-[var(--brand)]" />
             <span className="truncate">
               {photos.length > 0
                 ? `${photos.length} photo(s) selected: ${photos.map((p) => p.name).join(", ")}`
@@ -261,24 +281,29 @@ export function CreateJobForm({
             onChange={(e) => handlePhotosChange(e.target.files)}
             className="sr-only"
           />
-          <span className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-[#0B6E4F] shadow-xs">
+          <span className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--brand)] shadow-xs">
             Choose
           </span>
         </label>
       </div>
 
-      {/* Location pin + General area + Private Exact Address */}
-      <div className="space-y-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
+      {/* Step 4: Location pin + General area + Private Exact Address */}
+      <div className="space-y-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="flex items-center gap-1.5 text-sm font-bold text-gray-900">
-            <MapPin className="h-4 w-4 text-[#0B6E4F]" />
-            Address &amp; Location Pin
-          </span>
+          <div>
+            <span className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+              STEP 04 • PRIVATE LOCATION
+            </span>
+            <span className="mt-1 flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
+              <MapPin className="h-4 w-4 text-[var(--brand)]" />
+              Address &amp; Location Pin
+            </span>
+          </div>
           <button
             type="button"
             disabled={locating}
             onClick={handleUseGpsPin}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#0B6E4F] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#08523B] disabled:opacity-60"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-60"
           >
             <Navigation className="h-3.5 w-3.5" />
             {locating ? "Pinning..." : "Use my GPS pin"}
@@ -295,7 +320,7 @@ export function CreateJobForm({
               if (!approxAreaLabel) setApproxAreaLabel(p.label);
             }
           }}
-          className="min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-xs text-gray-800"
+          className="luxury-input min-h-11 w-full px-3.5 text-xs font-medium"
         >
           <option value="" disabled>
             Or choose a Nigerian area pin...
@@ -307,13 +332,16 @@ export function CreateJobForm({
           ))}
         </select>
 
-        <p className="font-mono text-[11px] text-gray-500">
+        <p className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
           Approx. search pin (~100m): {roundCoordTo100m(coords.lat).toFixed(3)},{" "}
           {roundCoordTo100m(coords.lng).toFixed(3)}
         </p>
 
         <div>
-          <label htmlFor="approxArea" className="mb-1 block text-xs font-semibold text-gray-800">
+          <label
+            htmlFor="approxArea"
+            className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+          >
             General area / neighbourhood (shown before acceptance)
           </label>
           <input
@@ -323,12 +351,15 @@ export function CreateJobForm({
             value={approxAreaLabel}
             onChange={(e) => setApproxAreaLabel(e.target.value)}
             placeholder="e.g. Allen Avenue area, Ikeja, Lagos"
-            className="min-h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
+            className="luxury-input min-h-11 w-full px-3.5 text-sm"
           />
         </div>
 
         <div>
-          <label htmlFor="exactAddress" className="mb-1 block text-xs font-semibold text-gray-800">
+          <label
+            htmlFor="exactAddress"
+            className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+          >
             Exact street address &amp; gate instructions (HIDDEN until accepted)
           </label>
           <input
@@ -338,9 +369,10 @@ export function CreateJobForm({
             value={exactAddress}
             onChange={(e) => setExactAddress(e.target.value)}
             placeholder="e.g. Flat 3B, 14 Toyin Street, Ikeja (blue gate)"
-            className="min-h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
+            className="luxury-input min-h-11 w-full px-3.5 text-sm"
           />
-          <p className="mt-1 text-[11px] text-[#08523B]">
+          <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--brand)]">
+            <Lock className="h-3.5 w-3.5 shrink-0" />
             Protected by row-level security: artisans cannot see your exact street address
             until they accept the job.
           </p>
@@ -350,7 +382,7 @@ export function CreateJobForm({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs font-medium text-[var(--danger)]"
         >
           {error}
         </div>
@@ -359,7 +391,7 @@ export function CreateJobForm({
       <button
         type="submit"
         disabled={submitting}
-        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-3 text-base font-bold text-white transition hover:bg-[#08523B] disabled:opacity-60"
+        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99] disabled:opacity-60 sm:text-base"
       >
         {submitting
           ? "Compressing photos & notifying artisans..."

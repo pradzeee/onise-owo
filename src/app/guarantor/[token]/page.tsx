@@ -24,18 +24,23 @@ export default async function GuarantorConfirmPage({
 
   if (!isSupabaseAdminConfigured() || !token || token.length < 16) {
     return (
-      <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+      <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
         <Header />
-        <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-8">
-          <div className="rounded-2xl border border-gray-200/80 bg-white p-6 text-center shadow-sm">
-            <h1 className="text-lg font-bold text-gray-900">Invalid guarantor link</h1>
-            <p className="mt-2 text-sm text-gray-600">
+        <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10">
+          <div className="luxury-card p-7 text-center">
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+              02 — GUARANTOR
+            </p>
+            <h1 className="font-serif-display mt-2 text-2xl font-semibold text-[var(--ink)]">
+              Invalid guarantor link
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
               This confirmation link is invalid or has expired. Ask the artisan to
               resend their verification request.
             </p>
             <Link
               href="/"
-              className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-[#0B6E4F] px-4 py-2 text-xs font-semibold text-white"
+              className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)]"
             >
               Go to Oníṣẹ́ ọwọ́
             </Link>
@@ -56,12 +61,17 @@ export default async function GuarantorConfirmPage({
 
   if (!guarantor) {
     return (
-      <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+      <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
         <Header />
-        <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-8">
-          <div className="rounded-2xl border border-gray-200/80 bg-white p-6 text-center shadow-sm">
-            <h1 className="text-lg font-bold text-gray-900">Link not found</h1>
-            <p className="mt-2 text-sm text-gray-600">
+        <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10">
+          <div className="luxury-card p-7 text-center">
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+              02 — GUARANTOR
+            </p>
+            <h1 className="font-serif-display mt-2 text-2xl font-semibold text-[var(--ink)]">
+              Link not found
+            </h1>
+            <p className="mt-2 text-sm text-[var(--ink-muted)]">
               This guarantor confirmation link is no longer valid.
             </p>
           </div>
@@ -77,9 +87,9 @@ export default async function GuarantorConfirmPage({
     .maybeSingle();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
       <Header />
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-8">
+      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10">
         <GuarantorConfirmClient
           token={token}
           guarantorName={guarantor.guarantor_name}

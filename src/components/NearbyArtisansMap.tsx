@@ -71,29 +71,31 @@ export function NearbyArtisansMap({
       color: "#0B6E4F",
       weight: 1.5,
       fillColor: "#0B6E4F",
-      fillOpacity: 0.06,
+      fillOpacity: 0.08,
     }).addTo(group);
 
     // Search center marker (rounded ~100m, never exact customer address)
     const userIcon = L.divIcon({
       className: "",
-      html: `<div style="width:16px;height:16px;border-radius:9999px;background:#111827;border:3px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,0.4);"></div>`,
+      html: `<div style="width:16px;height:16px;border-radius:9999px;background:#171411;border:3px solid #F7F4EE;box-shadow:0 2px 6px rgba(0,0,0,0.45);"></div>`,
       iconSize: [16, 16],
       iconAnchor: [8, 8],
     });
     L.marker([center.lat, center.lng], { icon: userIcon })
-      .bindPopup("<strong>Your approximate search area</strong><br/>Rounded to ~100 m")
+      .bindPopup(
+        `<div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.4;color:#171411;"><strong>Your approximate search area</strong><br/><span style="color:#665E54;">Rounded to ~100 m</span></div>`,
+      )
       .addTo(group);
 
     // Verified Online artisans within 10 km
     for (const artisan of artisans) {
       const isSelected = artisan.artisan_id === selectedArtisanId;
-      const bg = isSelected ? "#D97706" : "#0B6E4F";
+      const bg = isSelected ? "#B86B27" : "#0B6E4F";
       const artisanIcon = L.divIcon({
         className: "",
-        html: `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:${bg};color:#fff;font-weight:700;font-size:12px;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);">★</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
+        html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#FFFFFF;font-weight:700;font-size:12px;border:2.5px solid #F7F4EE;box-shadow:0 3px 8px rgba(0,0,0,0.38);">★</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
       });
 
       const ratingLabel =
@@ -102,9 +104,9 @@ export function NearbyArtisansMap({
           : "New verified artisan";
 
       const popupHtml = `
-        <div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.4;">
+        <div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.45;color:#171411;">
           <strong>${escapeHtml(artisan.full_name)}</strong><br/>
-          <span style="color:#4b5563;">${escapeHtml(formatDistanceMeters(artisan.distance_meters))}</span><br/>
+          <span style="color:#665E54;">${escapeHtml(formatDistanceMeters(artisan.distance_meters))}</span><br/>
           <span style="color:#0B6E4F;font-weight:600;">${escapeHtml(ratingLabel)}</span>
         </div>
       `;
@@ -125,10 +127,31 @@ export function NearbyArtisansMap({
   }, [center, artisans, selectedArtisanId, onSelectArtisan]);
 
   return (
-    <div
-      ref={containerRef}
-      aria-label="Map of nearby verified online artisans"
-      className="h-72 w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 sm:h-80"
-    />
+    <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+      <div
+        ref={containerRef}
+        aria-label="Map of nearby verified online artisans"
+        className="relative z-0 h-72 w-full bg-[var(--surface-elevated)] sm:h-80"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5 text-[11px] text-[var(--ink-muted)]">
+        <span className="font-mono-tech uppercase tracking-[0.12em]">
+          10 km radius • ~100 m privacy grid
+        </span>
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full border border-[var(--bg)] bg-[#171411] dark:border-white/70" />
+            Search area
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0B6E4F]" />
+            Verified
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#B86B27]" />
+            Selected
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }
