@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Camera,
+  Check,
   CheckCircle2,
   ExternalLink,
   Landmark,
@@ -31,6 +32,12 @@ function createIdempotencyKey(): string {
   }
   return `art-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
+
+const STEPS = [
+  { num: 1 as const, code: "01", label: "Profile & Payout" },
+  { num: 2 as const, code: "02", label: "Biometric Consent" },
+  { num: 3 as const, code: "03", label: "NIN & Live Selfie" },
+];
 
 export function ArtisanOnboardingForm({
   initialFullName = "",
@@ -188,94 +195,122 @@ export function ArtisanOnboardingForm({
 
   if (successData) {
     return (
-      <div className="space-y-4 rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#0B6E4F]" />
+      <section className="luxury-card space-y-5 p-6 sm:p-8">
+        <div className="flex items-start gap-3.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] text-[var(--brand)]">
+            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+          </span>
           <div>
-            <h2 className="text-lg font-bold text-gray-900">
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--brand)]">
+              SUBMISSION RECEIVED
+            </p>
+            <h2 className="font-serif-display mt-1 text-2xl font-semibold text-[var(--ink)]">
               Verification application submitted
             </h2>
-            <p className="mt-1 text-sm text-gray-600">
-              Your profile is now <strong>pending admin review</strong>. Your NIN and bank
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+              Your profile is now <strong className="text-[var(--ink)]">pending admin review</strong>. Your NIN and bank
               details were not stored on our servers.
             </p>
           </div>
         </div>
 
-        <div className="grid gap-3 rounded-xl bg-gray-50 p-4 text-xs sm:grid-cols-2">
+        <div className="grid gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-xs sm:grid-cols-2">
           <div>
-            <p className="text-gray-500">NIN + Face Match &amp; Liveness</p>
-            <p className="mt-1 font-bold capitalize text-gray-900">
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              NIN + Face Match &amp; Liveness
+            </p>
+            <p className="mt-1.5 text-sm font-semibold capitalize text-[var(--ink)]">
               {successData.providerStatus}{" "}
-              {successData.providerStatus === "passed" ? "✓" : "✗"}
+              <span className="text-[var(--brand)]">
+                {successData.providerStatus === "passed" ? "✓" : "✗"}
+              </span>
             </p>
           </div>
           <div>
-            <p className="text-gray-500">Guarantor Confirmation SMS</p>
-            <p className="mt-1 font-bold text-amber-700">Sent — awaiting guarantor OTP</p>
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              Guarantor Confirmation SMS
+            </p>
+            <p className="mt-1.5 text-sm font-semibold text-[var(--accent)]">
+              Sent — awaiting guarantor OTP
+            </p>
           </div>
         </div>
 
         {successData.devGuarantorLink ? (
-          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
-            <p className="font-bold">Local dev mode — Guarantor confirmation link:</p>
-            <p className="mt-1">
-              Because <code className="font-mono">APP_SMS_PROVIDER=dev_mock</code>, open
-              this link directly to test the guarantor privacy notice + OTP confirmation
-              flow:
+          <div className="rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4 text-xs text-[var(--ink)]">
+            <p className="font-semibold text-[var(--accent)]">
+              Local dev mode — Guarantor confirmation link
+            </p>
+            <p className="mt-1 text-[var(--ink-muted)]">
+              Because <code className="font-mono text-[var(--ink)]">APP_SMS_PROVIDER=dev_mock</code>, open
+              this link directly to test the guarantor privacy notice + OTP confirmation flow:
             </p>
             <a
               href={successData.devGuarantorLink}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#0B6E4F] underline break-all"
+              className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[var(--brand)] underline break-all"
             >
               {successData.devGuarantorLink}
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
         ) : null}
 
-        <div className="flex flex-wrap gap-3 pt-2">
+        <div className="flex flex-wrap gap-3 pt-1">
           <Link
             href="/dashboard"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#08523B]"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
           >
             Back to dashboard
           </Link>
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      {/* Stepper */}
-      <ol className="mb-6 grid grid-cols-3 gap-2 text-xs">
-        {[
-          { num: 1, label: "1. Profile & Payout" },
-          { num: 2, label: "2. Face Consent" },
-          { num: 3, label: "3. NIN & Selfie" },
-        ].map((item) => (
-          <li
-            key={item.num}
-            className={`rounded-lg px-2.5 py-2 text-center font-semibold ${
-              step === item.num
-                ? "bg-[#0B6E4F] text-white"
-                : step > item.num
-                  ? "bg-[#EBF7F2] text-[#08523B]"
-                  : "bg-gray-100 text-gray-500"
-            }`}
-          >
-            {item.label}
-          </li>
-        ))}
-      </ol>
+    <div className="luxury-card p-6 sm:p-8">
+      {/* 3-Step Verification Stepper */}
+      <nav aria-label="Verification progress" className="mb-7">
+        <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {STEPS.map((item) => {
+            const isCurrent = step === item.num;
+            const isCompleted = step > item.num;
+            return (
+              <li
+                key={item.num}
+                aria-current={isCurrent ? "step" : undefined}
+                className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition ${
+                  isCurrent
+                    ? "border-[var(--brand)] bg-[var(--brand)] text-white shadow-xs"
+                    : isCompleted
+                      ? "border-[var(--brand)]/30 bg-[var(--brand-soft)] text-[var(--brand)]"
+                      : "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink-muted)]"
+                }`}
+              >
+                <span
+                  className={`font-mono-tech flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                    isCurrent
+                      ? "bg-white/20 text-white"
+                      : isCompleted
+                        ? "bg-[var(--brand)] text-white"
+                        : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]"
+                  }`}
+                >
+                  {isCompleted ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : item.code}
+                </span>
+                <span className="truncate text-xs font-semibold">{item.label}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
 
       {error ? (
         <div
           role="alert"
-          className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="mb-5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]"
         >
           {error}
         </div>
@@ -283,12 +318,22 @@ export function ArtisanOnboardingForm({
 
       {/* STEP 1: Profile, Guarantor, Bank Payout */}
       {step === 1 ? (
-        <div className="space-y-5">
+        <div className="space-y-6">
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-gray-900">Your Artisan Profile</h2>
+            <div>
+              <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+                STEP 01A — CRAFT IDENTITY
+              </p>
+              <h2 className="font-serif-display mt-0.5 text-2xl font-semibold text-[var(--ink)]">
+                Your Artisan Profile
+              </h2>
+            </div>
 
             <div>
-              <label htmlFor="fullName" className="mb-1 block text-sm font-semibold text-gray-800">
+              <label
+                htmlFor="fullName"
+                className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+              >
                 Full name (matches your NIN)
               </label>
               <input
@@ -298,19 +343,27 @@ export function ArtisanOnboardingForm({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Adebayo Okafor"
-                className="min-h-12 w-full rounded-xl border border-gray-300 px-3.5 text-base focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                className="luxury-input min-h-12 w-full px-3.5 text-sm sm:text-base"
               />
             </div>
 
             <div>
-              <label htmlFor="profilePhoto" className="mb-1 block text-sm font-semibold text-gray-800">
+              <label
+                htmlFor="profilePhoto"
+                className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+              >
                 Profile photo (shown to customers)
               </label>
-              <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 px-3.5 py-3 text-sm text-gray-700 hover:bg-gray-100">
-                <span className="flex items-center gap-2 truncate">
-                  <Upload className="h-4 w-4 shrink-0 text-[#0B6E4F]" />
-                  <span className="truncate">
-                    {profilePhoto ? profilePhoto.name : "Choose JPEG, PNG, or WebP (max 2 MB)"}
+              <label
+                htmlFor="profilePhoto"
+                className="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-sm text-[var(--ink-muted)] transition hover:border-[var(--brand)]/50 hover:bg-[var(--surface-elevated)]"
+              >
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <Upload className="h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+                  <span className="truncate font-medium text-[var(--ink)]">
+                    {profilePhoto
+                      ? profilePhoto.name
+                      : "Choose JPEG, PNG, or WebP (max 2 MB)"}
                   </span>
                 </span>
                 <input
@@ -320,22 +373,25 @@ export function ArtisanOnboardingForm({
                   onChange={(e) => setProfilePhoto(e.target.files?.[0] ?? null)}
                   className="sr-only"
                 />
-                <span className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-[#0B6E4F] shadow-xs">
-                  Select
+                <span className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--brand)]">
+                  {profilePhoto ? "Change" : "Select"}
                 </span>
               </label>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="trade" className="mb-1 block text-sm font-semibold text-gray-800">
+                <label
+                  htmlFor="trade"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+                >
                   Trade
                 </label>
                 <select
                   id="trade"
                   value={trade}
                   onChange={(e) => setTrade(e.target.value as ArtisanTrade)}
-                  className="min-h-12 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-base focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                  className="luxury-input min-h-12 w-full px-3.5 text-sm sm:text-base"
                 >
                   {TRADES.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -346,7 +402,10 @@ export function ArtisanOnboardingForm({
               </div>
 
               <div>
-                <label htmlFor="workArea" className="mb-1 block text-sm font-semibold text-gray-800">
+                <label
+                  htmlFor="workArea"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+                >
                   Primary work area
                 </label>
                 <input
@@ -356,13 +415,16 @@ export function ArtisanOnboardingForm({
                   value={workArea}
                   onChange={(e) => setWorkArea(e.target.value)}
                   placeholder="e.g. Ikeja, Lagos or Wuse, Abuja"
-                  className="min-h-12 w-full rounded-xl border border-gray-300 px-3.5 text-base focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                  className="luxury-input min-h-12 w-full px-3.5 text-sm sm:text-base"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="bio" className="mb-1 block text-sm font-semibold text-gray-800">
+              <label
+                htmlFor="bio"
+                className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+              >
                 Short bio (experience &amp; specialties)
               </label>
               <textarea
@@ -373,26 +435,31 @@ export function ArtisanOnboardingForm({
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="e.g. 8 years fixing home plumbing, boreholes, water heaters, and bathroom fittings across Ikeja and Surulere."
-                className="w-full rounded-xl border border-gray-300 p-3.5 text-sm focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                className="luxury-input w-full p-3.5 text-sm leading-relaxed"
               />
             </div>
           </div>
 
-          <hr className="border-gray-100" />
+          <hr className="border-[var(--border)]" />
 
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <UserCheck className="h-4 w-4 text-[#0B6E4F]" />
-              <h2 className="text-base font-bold text-gray-900">Guarantor Details</h2>
+              <UserCheck className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+              <h2 className="font-serif-display text-xl font-semibold text-[var(--ink)]">
+                Guarantor Details
+              </h2>
             </div>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
               We&apos;ll send your guarantor an SMS link with a short privacy notice so they
               can confirm your identity with a one-time code.
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="guarantorName" className="mb-1 block text-sm font-semibold text-gray-800">
+                <label
+                  htmlFor="guarantorName"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+                >
                   Guarantor full name
                 </label>
                 <input
@@ -402,11 +469,14 @@ export function ArtisanOnboardingForm({
                   value={guarantorName}
                   onChange={(e) => setGuarantorName(e.target.value)}
                   placeholder="e.g. Chinedu Eze"
-                  className="min-h-12 w-full rounded-xl border border-gray-300 px-3.5 text-base focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                  className="luxury-input min-h-12 w-full px-3.5 text-sm sm:text-base"
                 />
               </div>
               <div>
-                <label htmlFor="guarantorPhone" className="mb-1 block text-sm font-semibold text-gray-800">
+                <label
+                  htmlFor="guarantorPhone"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+                >
                   Guarantor Nigerian mobile
                 </label>
                 <input
@@ -417,34 +487,41 @@ export function ArtisanOnboardingForm({
                   value={guarantorPhone}
                   onChange={(e) => setGuarantorPhone(e.target.value)}
                   placeholder="0803 987 6543"
-                  className="min-h-12 w-full rounded-xl border border-gray-300 px-3.5 text-base focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                  className="luxury-input min-h-12 w-full px-3.5 text-sm sm:text-base"
                 />
               </div>
             </div>
           </div>
 
-          <hr className="border-gray-100" />
+          <hr className="border-[var(--border)]" />
 
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <Landmark className="h-4 w-4 text-[#0B6E4F]" />
-              <h2 className="text-base font-bold text-gray-900">Bank Account for Payouts</h2>
+              <Landmark className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+              <h2 className="font-serif-display text-xl font-semibold text-[var(--ink)]">
+                Bank Account for Payouts
+              </h2>
             </div>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
               Sent securely to Paystack to register your payout recipient code.{" "}
-              <strong>We never store your bank account details.</strong>
+              <strong className="text-[var(--ink)]">
+                We never store your bank account details.
+              </strong>
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="bankCode" className="mb-1 block text-sm font-semibold text-gray-800">
+                <label
+                  htmlFor="bankCode"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+                >
                   Bank
                 </label>
                 <select
                   id="bankCode"
                   value={bankCode}
                   onChange={(e) => setBankCode(e.target.value)}
-                  className="min-h-12 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-base focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                  className="luxury-input min-h-12 w-full px-3.5 text-sm sm:text-base"
                 >
                   {NIGERIAN_BANKS.map((bank) => (
                     <option key={bank.code} value={bank.code}>
@@ -454,7 +531,10 @@ export function ArtisanOnboardingForm({
                 </select>
               </div>
               <div>
-                <label htmlFor="accountNumber" className="mb-1 block text-sm font-semibold text-gray-800">
+                <label
+                  htmlFor="accountNumber"
+                  className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+                >
                   10-digit account number (NUBAN)
                 </label>
                 <input
@@ -468,7 +548,7 @@ export function ArtisanOnboardingForm({
                     setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 10))
                   }
                   placeholder="0123456789"
-                  className="min-h-12 w-full rounded-xl border border-gray-300 px-3.5 text-base tracking-wider focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                  className="luxury-input font-mono-tech min-h-12 w-full px-3.5 text-sm tracking-widest sm:text-base"
                 />
               </div>
             </div>
@@ -477,10 +557,10 @@ export function ArtisanOnboardingForm({
           <button
             type="button"
             onClick={handleNextFromStep1}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] px-4 py-3 text-base font-semibold text-white transition hover:bg-[#08523B]"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99]"
           >
-            Continue to Identity Verification Consent
-            <ArrowRight className="h-4 w-4" />
+            Continue to Biometric Consent
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       ) : null}
@@ -488,63 +568,72 @@ export function ArtisanOnboardingForm({
       {/* STEP 2: Explicit Biometric Face Matching Consent Screen (BEFORE NIN check) */}
       {step === 2 ? (
         <div className="space-y-5">
-          <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-[#EBF7F2] p-4">
-            <ScanFace className="mt-0.5 h-6 w-6 shrink-0 text-[#0B6E4F]" />
+          <div className="flex items-start gap-3.5 rounded-2xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] p-5">
+            <ScanFace className="mt-0.5 h-6 w-6 shrink-0 text-[var(--brand)]" aria-hidden="true" />
             <div>
-              <h2 className="text-base font-bold text-gray-900">
+              <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--brand)]">
+                NDPA BIOMETRIC CONSENT
+              </p>
+              <h2 className="font-serif-display mt-0.5 text-2xl font-semibold text-[var(--ink)]">
                 Explicit Consent for NIN Check &amp; Face Matching
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#08523B]">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
                 Before we ask for your NIN or selfie, please review how your biometric
                 identity verification works under the Nigeria Data Protection Act (NDPA).
               </p>
             </div>
           </div>
 
-          <ul className="space-y-3 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+          <ul className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-sm text-[var(--ink-muted)] sm:p-5">
             <li className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6E4F]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span>
-                <strong>Face match with liveness check:</strong> Your live selfie will be
+                <strong className="text-[var(--ink)]">Face match with liveness check:</strong> Your live selfie will be
                 compared with your official NIN ID photo by our licensed Nigerian
                 verification provider to confirm you are a real person and the rightful
                 owner of the ID.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6E4F]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span>
-                <strong>Your NIN is never stored:</strong> We send your NIN only to our
+                <strong className="text-[var(--ink)]">Your NIN is never stored:</strong> We send your NIN only to our
                 verification provider. We store only the provider reference, the pass/fail
                 result, and a keyed one-way cryptographic hash so the same NIN cannot be
                 used on two accounts.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6E4F]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span>
-                <strong>Private storage &amp; audit logging:</strong> Your selfie is kept
+                <strong className="text-[var(--ink)]">Private storage &amp; audit logging:</strong> Your selfie is kept
                 in a private bucket. Reviewers can open it only through temporary 60-second
                 signed links, and every access is recorded in our audit log.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6E4F]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span>
-                <strong>Withdrawable consent:</strong> This consent is recorded separately
+                <strong className="text-[var(--ink)]">Withdrawable consent:</strong> This consent is recorded separately
                 in your consent ledger and can be withdrawn at any time in your dashboard.
               </span>
             </li>
           </ul>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-[#0B6E4F]/30 bg-white p-4">
+          <label
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+              faceConsentAccepted
+                ? "border-[var(--brand)] bg-[var(--brand-soft)]/60"
+                : "border-[var(--border)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-elevated)]"
+            }`}
+          >
             <input
               type="checkbox"
               checked={faceConsentAccepted}
               onChange={(e) => setFaceConsentAccepted(e.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 rounded border-gray-400 text-[#0B6E4F] focus:ring-[#0B6E4F]"
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-[var(--border)] accent-[var(--brand)]"
             />
-            <span className="text-sm leading-relaxed text-gray-900">
+            <span className="text-sm leading-relaxed text-[var(--ink)]">
               I understand and explicitly consent to my NIN and live selfie being sent to{" "}
               <strong>Oníṣẹ́ ọwọ́&apos;s licensed verification provider</strong> for
               biometric face matching and liveness verification.
@@ -558,19 +647,19 @@ export function ArtisanOnboardingForm({
                 setError(null);
                 setStep(1);
               }}
-              className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-gray-300 px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+              className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)]"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
             </button>
             <button
               type="button"
               disabled={!faceConsentAccepted}
               onClick={handleNextFromStep2}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] px-4 py-3 text-base font-semibold text-white transition hover:bg-[#08523B] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
             >
               I Consent — Continue to NIN &amp; Selfie
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -578,19 +667,25 @@ export function ArtisanOnboardingForm({
 
       {/* STEP 3: NIN + Live Selfie */}
       {step === 3 ? (
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <h2 className="text-base font-bold text-gray-900">
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+              STEP 03 — IDENTITY &amp; LIVENESS
+            </p>
+            <h2 className="font-serif-display mt-0.5 text-2xl font-semibold text-[var(--ink)]">
               NIN &amp; Live Selfie Verification
             </h2>
-            <p className="mt-1 text-xs text-gray-600">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
               Your NIN is sent directly to our verification provider and is never saved to
               our database.
             </p>
           </div>
 
           <div>
-            <label htmlFor="nin" className="mb-1 block text-sm font-semibold text-gray-800">
+            <label
+              htmlFor="nin"
+              className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+            >
               11-digit National Identification Number (NIN)
             </label>
             <input
@@ -603,26 +698,39 @@ export function ArtisanOnboardingForm({
               value={nin}
               onChange={(e) => setNin(e.target.value.replace(/\D/g, "").slice(0, 11))}
               placeholder="12345678901"
-              className="min-h-12 w-full rounded-xl border border-gray-300 px-3.5 text-lg font-semibold tracking-widest focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+              className="luxury-input font-mono-tech min-h-12 w-full px-4 text-lg font-semibold tracking-[0.2em]"
             />
             {process.env.NODE_ENV !== "production" ? (
-              <p className="mt-1.5 text-[11px] text-amber-800">
+              <p className="mt-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-2 text-[11px] text-[var(--accent)]">
                 Dev mock tip: Any 11-digit NIN passes; enter{" "}
-                <code className="font-mono">00000000000</code> to simulate a failed face
+                <code className="font-mono font-bold">00000000000</code> to simulate a failed face
                 match/liveness check.
               </p>
             ) : null}
           </div>
 
           <div>
-            <label htmlFor="selfie" className="mb-1 block text-sm font-semibold text-gray-800">
+            <label
+              htmlFor="selfie"
+              className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+            >
               Live selfie (good lighting, face clearly visible)
             </label>
-            <label className="flex min-h-16 cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[#0B6E4F]/40 bg-[#EBF7F2]/40 px-4 py-4 text-sm text-gray-800 hover:bg-[#EBF7F2]/70">
-              <span className="flex items-center gap-2.5 truncate">
-                <Camera className="h-5 w-5 shrink-0 text-[#0B6E4F]" />
-                <span className="truncate font-medium">
-                  {selfie ? selfie.name : "Take live selfie or upload photo (max 4 MB)"}
+            <label
+              htmlFor="selfie"
+              className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[var(--brand)]/40 bg-[var(--brand-soft)]/50 px-4 py-4 text-sm text-[var(--ink)] transition hover:border-[var(--brand)] hover:bg-[var(--brand-soft)]"
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
+                  <Camera className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold">
+                    {selfie ? selfie.name : "Take live selfie or upload photo"}
+                  </span>
+                  <span className="font-mono-tech mt-0.5 block text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                    JPEG, PNG OR WEBP • MAX 4 MB
+                  </span>
                 </span>
               </span>
               <input
@@ -633,8 +741,8 @@ export function ArtisanOnboardingForm({
                 onChange={(e) => setSelfie(e.target.files?.[0] ?? null)}
                 className="sr-only"
               />
-              <span className="shrink-0 rounded-lg bg-[#0B6E4F] px-3 py-1.5 text-xs font-semibold text-white">
-                Capture
+              <span className="shrink-0 rounded-lg bg-[var(--brand)] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs">
+                {selfie ? "Retake" : "Capture"}
               </span>
             </label>
           </div>
@@ -647,15 +755,15 @@ export function ArtisanOnboardingForm({
                 setError(null);
                 setStep(2);
               }}
-              className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-gray-300 px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+              className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)] disabled:opacity-55"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
             </button>
             <button
               type="submit"
               disabled={submitting || nin.length !== 11 || !selfie}
-              className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-3 text-base font-semibold text-white transition hover:bg-[#08523B] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
             >
               {submitting
                 ? "Verifying identity & notifying guarantor..."

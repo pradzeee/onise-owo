@@ -32,9 +32,9 @@ export default async function AdminMfaPage({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
       <Header isAuthenticated roleLabel="admin" />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-8">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10">
         <AdminMfaClient nextPath={safeNext} />
       </main>
     </div>

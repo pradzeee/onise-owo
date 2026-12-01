@@ -130,48 +130,88 @@ export function AdminDashboardClient({
     <div className="space-y-6">
       {/* Top navigation & summary KPIs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           <Link
             href="/admin/verifications"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#0B6E4F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#08523B]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
           >
-            <ShieldCheck className="h-4 w-4" />
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Full Verification Queue (60s selfies)
           </Link>
           <Link
             href="/admin/reconciliation"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-xs font-bold text-gray-800 hover:bg-gray-50"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--ink)] shadow-xs transition hover:bg-[var(--surface-elevated)]"
           >
-            <Scale className="h-4 w-4 text-[#0B6E4F]" />
+            <Scale className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             Daily Paystack Reconciliation
           </Link>
         </div>
       </div>
 
+      {/* KPI Telemetry Strip */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          {
+            label: "Pending Approvals",
+            value: pendingArtisans.length,
+            tone: pendingArtisans.length > 0 ? "text-[var(--accent)]" : "text-[var(--ink)]",
+          },
+          {
+            label: "Urgent SLA Reviews",
+            value: pendingSuspensions.length,
+            tone: pendingSuspensions.length > 0 ? "text-[var(--danger)]" : "text-[var(--ink)]",
+          },
+          {
+            label: "Open Disputes",
+            value: openDisputes.length,
+            tone: openDisputes.length > 0 ? "text-[var(--danger)]" : "text-[var(--ink)]",
+          },
+          {
+            label: "Open Safety Reports",
+            value: openReports.length,
+            tone: openReports.length > 0 ? "text-[var(--accent)]" : "text-[var(--ink)]",
+          },
+        ].map((kpi) => (
+          <div
+            key={kpi.label}
+            className="luxury-card p-4"
+          >
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              {kpi.label}
+            </p>
+            <p className={`font-mono-tech mt-1.5 text-2xl font-bold tabular-nums ${kpi.tone}`}>
+              {kpi.value}
+            </p>
+          </div>
+        ))}
+      </div>
+
       {/* Urgent safety suspension 2-business-day SLA alert */}
       {pendingSuspensions.length > 0 ? (
-        <section className="space-y-3 rounded-2xl border-2 border-red-400 bg-red-50 p-4">
-          <p className="flex items-center gap-2 text-sm font-extrabold text-red-900">
-            <ShieldAlert className="h-5 w-5 shrink-0" />
+        <section className="space-y-3 rounded-2xl border border-[var(--danger)]/45 bg-[var(--danger)]/10 p-5">
+          <p className="flex items-center gap-2 text-sm font-semibold text-[var(--danger)]">
+            <ShieldAlert className="h-5 w-5 shrink-0" aria-hidden="true" />
             {pendingSuspensions.length} Urgent Safety Suspension(s) Awaiting Human Review
             (2-Business-Day SLA)
           </p>
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {pendingSuspensions.map((s) => (
               <div
                 key={s.id}
-                className="space-y-2 rounded-xl border border-red-200 bg-white p-3.5 text-xs"
+                className="space-y-2.5 rounded-xl border border-[var(--danger)]/30 bg-[var(--surface)] p-4 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono font-bold text-gray-900">
+                  <span className="font-mono-tech font-semibold text-[var(--ink)]">
                     User: {s.user_id.slice(0, 8)}...
                   </span>
-                  <span className="flex items-center gap-1 font-bold text-red-700">
-                    <Clock className="h-3.5 w-3.5" />
+                  <span className="font-mono-tech flex items-center gap-1.5 font-semibold text-[var(--danger)]">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     Review due: {formatLagosDateTime(s.human_review_due_at)}
                   </span>
                 </div>
-                <p className="text-gray-700">Reason: {s.reason}</p>
+                <p className="text-[var(--ink-muted)]">
+                  <strong className="text-[var(--ink)]">Reason:</strong> {s.reason}
+                </p>
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     type="text"
@@ -180,7 +220,7 @@ export function AdminDashboardClient({
                       setNotesMap((p) => ({ ...p, [`susp:${s.id}`]: e.target.value }))
                     }
                     placeholder="Human review notes (min 5 chars)"
-                    className="min-h-9 flex-1 rounded-lg border border-gray-300 px-3 text-xs"
+                    className="luxury-input min-h-9 flex-1 px-3 text-xs"
                   />
                   <div className="flex gap-2">
                     <button
@@ -194,7 +234,7 @@ export function AdminDashboardClient({
                           "Suspension upheld after human review and logged to audit_log.",
                         )
                       }
-                      className="min-h-9 rounded-lg bg-red-700 px-3 text-xs font-bold text-white"
+                      className="min-h-9 rounded-lg bg-[var(--danger)] px-3 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
                     >
                       Uphold
                     </button>
@@ -209,7 +249,7 @@ export function AdminDashboardClient({
                           "Suspension lifted and account restored. Logged to audit_log.",
                         )
                       }
-                      className="min-h-9 rounded-lg bg-[#0B6E4F] px-3 text-xs font-bold text-white"
+                      className="min-h-9 rounded-lg bg-[var(--brand)] px-3 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
                     >
                       Lift Suspension
                     </button>
@@ -222,7 +262,11 @@ export function AdminDashboardClient({
       ) : null}
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-gray-200 pb-3">
+      <div
+        role="tablist"
+        aria-label="Admin sections"
+        className="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3.5"
+      >
         {[
           { id: "approvals", label: `Pending Approvals (${pendingArtisans.length})`, icon: ShieldCheck },
           { id: "users", label: `Users (${users.length})`, icon: Users },
@@ -232,18 +276,21 @@ export function AdminDashboardClient({
           { id: "audit", label: `Audit Log (${auditLogs.length})`, icon: Clock },
         ].map((item) => {
           const Icon = item.icon;
+          const active = tab === item.id;
           return (
             <button
               key={item.id}
+              role="tab"
+              aria-selected={active}
               type="button"
               onClick={() => setTab(item.id as TabKey)}
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                tab === item.id
-                  ? "bg-[#0B6E4F] text-white"
-                  : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                active
+                  ? "bg-[var(--brand)] text-white shadow-xs"
+                  : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               {item.label}
             </button>
           );
@@ -253,14 +300,14 @@ export function AdminDashboardClient({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
+          className="rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 px-4 py-3 text-xs text-[var(--danger)]"
         >
           {error}
         </div>
       ) : null}
 
       {notice ? (
-        <div className="rounded-xl border border-emerald-200 bg-[#EBF7F2] px-4 py-3 text-xs text-[#08523B]">
+        <div className="rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] px-4 py-3 text-xs font-medium text-[var(--brand)]">
           {notice}
         </div>
       ) : null}
@@ -269,25 +316,30 @@ export function AdminDashboardClient({
       {tab === "approvals" ? (
         <section className="space-y-3">
           {pendingArtisans.length === 0 ? (
-            <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+            <div className="luxury-card p-8 text-center text-sm text-[var(--ink-muted)]">
               No artisans currently waiting for approval.
             </div>
           ) : (
             pendingArtisans.map((art) => (
               <div
                 key={art.user_id}
-                className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between"
+                className="luxury-card flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <h2 className="text-sm font-bold text-gray-900">{art.full_name}</h2>
-                  <p className="text-xs text-gray-600">
-                    <span className="capitalize">{art.trade.replace("_", " ")}</span> •{" "}
-                    {art.work_area} • Submitted {formatLagosDateTime(art.updated_at)}
+                  <h2 className="text-sm font-semibold text-[var(--ink)]">{art.full_name}</h2>
+                  <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                    <span className="capitalize text-[var(--ink)]">
+                      {art.trade.replace("_", " ")}
+                    </span>{" "}
+                    • {art.work_area} •{" "}
+                    <span className="font-mono-tech text-[11px]">
+                      Submitted {formatLagosDateTime(art.updated_at)}
+                    </span>
                   </p>
                 </div>
                 <Link
                   href="/admin/verifications"
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#0B6E4F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#08523B]"
+                  className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)]"
                 >
                   Inspect Selfie &amp; Review
                 </Link>
@@ -303,30 +355,34 @@ export function AdminDashboardClient({
           {users.map((u) => (
             <article
               key={u.id}
-              className="space-y-3 rounded-2xl border border-gray-200 bg-white p-4 text-xs shadow-xs"
+              className="luxury-card space-y-3 p-5 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-bold text-gray-900">
+                  <p className="text-sm font-semibold text-[var(--ink)]">
                     {u.display_name || "Unnamed User"}{" "}
-                    <span className="font-mono font-normal text-gray-500">
+                    <span className="font-mono-tech text-xs font-normal text-[var(--ink-muted)]">
                       ({u.id.slice(0, 8)})
                     </span>
                   </p>
-                  <p className="mt-0.5 text-gray-600 capitalize">
-                    Role: <strong>{u.role ?? "onboarding"}</strong> • Status:{" "}
-                    <strong>{u.account_status}</strong> • Verification:{" "}
-                    <strong>{u.verification_status}</strong> • Rating:{" "}
-                    {u.rating_count > 0
-                      ? `★ ${Number(u.rating_avg).toFixed(2)} (${u.rating_count})`
-                      : "None"}
+                  <p className="mt-1 capitalize text-[var(--ink-muted)]">
+                    Role: <strong className="text-[var(--ink)]">{u.role ?? "onboarding"}</strong> • Status:{" "}
+                    <strong className="text-[var(--ink)]">{u.account_status}</strong> • Verification:{" "}
+                    <strong className="text-[var(--ink)]">{u.verification_status}</strong> • Rating:{" "}
+                    <span className="font-mono-tech text-[var(--accent)]">
+                      {u.rating_count > 0
+                        ? `★ ${Number(u.rating_avg).toFixed(2)} (${u.rating_count})`
+                        : "None"}
+                    </span>
                   </p>
                 </div>
-                <span className="text-gray-400">{formatLagosDateTime(u.created_at)}</span>
+                <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                  {formatLagosDateTime(u.created_at)}
+                </span>
               </div>
 
               {u.role !== "admin" && u.account_status !== "deleted" ? (
-                <div className="flex flex-col gap-2 border-t border-gray-100 pt-2.5 sm:flex-row">
+                <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3 sm:flex-row">
                   <input
                     type="text"
                     value={notesMap[`user:${u.id}`] ?? ""}
@@ -334,7 +390,7 @@ export function AdminDashboardClient({
                       setNotesMap((p) => ({ ...p, [`user:${u.id}`]: e.target.value }))
                     }
                     placeholder="Reason for urgent suspension or removal (min 5 chars)"
-                    className="min-h-9 flex-1 rounded-lg border border-gray-300 px-3 text-xs"
+                    className="luxury-input min-h-9 flex-1 px-3 text-xs"
                   />
                   <select
                     value={removeReasonMap[u.id] ?? "admin_removed"}
@@ -345,7 +401,7 @@ export function AdminDashboardClient({
                       }))
                     }
                     aria-label="Removal reason"
-                    className="min-h-9 rounded-lg border border-gray-300 bg-white px-2 text-xs"
+                    className="luxury-input min-h-9 px-2.5 text-xs"
                   >
                     <option value="admin_removed">Remove: Policy</option>
                     <option value="fraud">Remove: Fraud (5y ban)</option>
@@ -365,7 +421,7 @@ export function AdminDashboardClient({
                         "Urgent safety suspension applied immediately (2-business-day review scheduled) & logged.",
                       )
                     }
-                    className="min-h-9 rounded-lg border border-amber-300 bg-amber-50 px-3 font-bold text-amber-950 hover:bg-amber-100"
+                    className="min-h-9 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 font-semibold text-[var(--accent)] transition hover:opacity-90 disabled:opacity-55"
                   >
                     Urgent Suspend
                   </button>
@@ -383,7 +439,7 @@ export function AdminDashboardClient({
                         "Account removed, sessions terminated, and logged to audit_log.",
                       )
                     }
-                    className="min-h-9 rounded-lg bg-red-600 px-3 font-bold text-white hover:bg-red-700"
+                    className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
                   >
                     Remove Account
                   </button>
@@ -398,31 +454,38 @@ export function AdminDashboardClient({
       {tab === "jobs" ? (
         <section className="space-y-3">
           {jobs.length === 0 ? (
-            <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+            <div className="luxury-card p-8 text-center text-sm text-[var(--ink-muted)]">
               No jobs recorded yet.
             </div>
           ) : (
             jobs.map((j) => (
               <div
                 key={j.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white p-4 text-xs shadow-xs"
+                className="luxury-card flex flex-wrap items-center justify-between gap-3 p-5 text-xs"
               >
                 <div>
-                  <p className="font-bold capitalize text-gray-900">
+                  <p className="text-sm font-semibold capitalize text-[var(--ink)]">
                     {j.trade.replace("_", " ")} • {j.approx_area_label}{" "}
-                    <span className="font-mono font-normal text-gray-400">
+                    <span className="font-mono-tech text-xs font-normal text-[var(--ink-muted)]">
                       ({j.id.slice(0, 8)})
                     </span>
                   </p>
-                  <p className="mt-0.5 text-gray-600 line-clamp-1">{j.description}</p>
-                  <p className="mt-0.5 text-gray-400">
+                  <p className="mt-1 text-[var(--ink-muted)] line-clamp-1">{j.description}</p>
+                  <p className="font-mono-tech mt-1 text-[11px] text-[var(--ink-muted)]">
                     Created {formatLagosDateTime(j.created_at)}
-                    {j.accepted_amount_kobo
-                      ? ` • Agreed: ${formatKoboAsNaira(Number(j.accepted_amount_kobo))}`
-                      : ""}
+                    {j.accepted_amount_kobo ? (
+                      <>
+                        {" • "}
+                        <span className="font-semibold text-[var(--ink)]">
+                          Agreed: {formatKoboAsNaira(Number(j.accepted_amount_kobo))}
+                        </span>
+                      </>
+                    ) : (
+                      ""
+                    )}
                   </p>
                 </div>
-                <span className="rounded-full bg-gray-100 px-2.5 py-1 font-bold capitalize text-gray-800">
+                <span className="font-mono-tech rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--ink)]">
                   {j.status.replace("_", " ")}
                 </span>
               </div>
@@ -435,36 +498,39 @@ export function AdminDashboardClient({
       {tab === "disputes" ? (
         <section className="space-y-3">
           {disputes.length === 0 ? (
-            <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+            <div className="luxury-card p-8 text-center text-sm text-[var(--ink-muted)]">
               No disputes filed yet.
             </div>
           ) : (
             disputes.map((d) => (
               <article
                 key={d.id}
-                className="space-y-3 rounded-2xl border border-gray-200 bg-white p-4 text-xs shadow-xs"
+                className="luxury-card space-y-3 p-5 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold capitalize text-gray-900">
-                    {d.reason.replace("_", " ")} • Job {d.job_id.slice(0, 8)}
+                  <span className="text-sm font-semibold capitalize text-[var(--ink)]">
+                    {d.reason.replace("_", " ")} •{" "}
+                    <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                      Job {d.job_id.slice(0, 8)}
+                    </span>
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-bold capitalize ${
+                    className={`font-mono-tech rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
                       d.status === "open"
-                        ? "bg-red-100 text-red-800"
-                        : "bg-emerald-100 text-emerald-800"
+                        ? "border-[var(--danger)]/35 bg-[var(--danger)]/10 text-[var(--danger)]"
+                        : "border-[var(--brand)]/30 bg-[var(--brand-soft)] text-[var(--brand)]"
                     }`}
                   >
                     {d.status.replace("_", " ")}
                   </span>
                 </div>
-                <p className="text-gray-700">{d.details}</p>
-                <p className="text-[11px] text-gray-400">
+                <p className="leading-relaxed text-[var(--ink-muted)]">{d.details}</p>
+                <p className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
                   Opened {formatLagosDateTime(d.created_at)}
                 </p>
 
                 {d.status === "open" ? (
-                  <div className="flex flex-col gap-2 border-t border-gray-100 pt-2.5 sm:flex-row">
+                  <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3 sm:flex-row">
                     <input
                       type="text"
                       value={notesMap[`disp:${d.id}`] ?? ""}
@@ -472,7 +538,7 @@ export function AdminDashboardClient({
                         setNotesMap((p) => ({ ...p, [`disp:${d.id}`]: e.target.value }))
                       }
                       placeholder="Resolution notes (min 5 chars)"
-                      className="min-h-9 flex-1 rounded-lg border border-gray-300 px-3 text-xs"
+                      className="luxury-input min-h-9 flex-1 px-3 text-xs"
                     />
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -489,7 +555,7 @@ export function AdminDashboardClient({
                             "Dispute resolved: payment released to artisan & logged.",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-[#0B6E4F] px-3 font-bold text-white"
+                        className="min-h-9 rounded-lg bg-[var(--brand)] px-3 font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
                       >
                         Release to Artisan
                       </button>
@@ -507,7 +573,7 @@ export function AdminDashboardClient({
                             "Dispute resolved: job marked for refund & logged.",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-red-600 px-3 font-bold text-white"
+                        className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
                       >
                         Refund Customer
                       </button>
@@ -525,15 +591,16 @@ export function AdminDashboardClient({
                             "Dispute dismissed & logged.",
                           )
                         }
-                        className="min-h-9 rounded-lg border border-gray-300 bg-white px-3 font-semibold text-gray-700"
+                        className="min-h-9 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-3 font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)] disabled:opacity-55"
                       >
                         Dismiss
                       </button>
                     </div>
                   </div>
                 ) : d.resolution_notes ? (
-                  <p className="text-gray-600">
-                    <strong>Resolution:</strong> {d.resolution_notes}
+                  <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-[var(--ink-muted)]">
+                    <strong className="text-[var(--ink)]">Resolution:</strong>{" "}
+                    {d.resolution_notes}
                   </p>
                 ) : null}
               </article>
@@ -546,31 +613,33 @@ export function AdminDashboardClient({
       {tab === "reports" ? (
         <section className="space-y-3">
           {reports.length === 0 ? (
-            <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+            <div className="luxury-card p-8 text-center text-sm text-[var(--ink-muted)]">
               No safety reports submitted yet.
             </div>
           ) : (
             reports.map((r) => (
               <article
                 key={r.id}
-                className="space-y-3 rounded-2xl border border-gray-200 bg-white p-4 text-xs shadow-xs"
+                className="luxury-card space-y-3 p-5 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold capitalize text-gray-900">
+                  <span className="text-sm font-semibold capitalize text-[var(--ink)]">
                     {r.category.replace(/_/g, " ")} • Reported user{" "}
-                    <code className="font-mono">{r.reported_user_id.slice(0, 8)}</code>
+                    <code className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                      {r.reported_user_id.slice(0, 8)}
+                    </code>
                   </span>
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-bold capitalize text-amber-900">
+                  <span className="font-mono-tech rounded-full border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
                     {r.status}
                   </span>
                 </div>
-                <p className="text-gray-700">{r.details}</p>
-                <p className="text-[11px] text-gray-400">
+                <p className="leading-relaxed text-[var(--ink-muted)]">{r.details}</p>
+                <p className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
                   Filed {formatLagosDateTime(r.created_at)}
                 </p>
 
                 {r.status === "open" || r.status === "reviewing" ? (
-                  <div className="flex flex-col gap-2 border-t border-gray-100 pt-2.5 sm:flex-row">
+                  <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3 sm:flex-row">
                     <input
                       type="text"
                       value={notesMap[`rep:${r.id}`] ?? ""}
@@ -578,7 +647,7 @@ export function AdminDashboardClient({
                         setNotesMap((p) => ({ ...p, [`rep:${r.id}`]: e.target.value }))
                       }
                       placeholder="Review notes"
-                      className="min-h-9 flex-1 rounded-lg border border-gray-300 px-3 text-xs"
+                      className="luxury-input min-h-9 flex-1 px-3 text-xs"
                     />
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -592,7 +661,7 @@ export function AdminDashboardClient({
                             "Report marked resolved & logged to audit_log.",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-[#0B6E4F] px-3 font-bold text-white"
+                        className="min-h-9 rounded-lg bg-[var(--brand)] px-3 font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
                       >
                         Resolve
                       </button>
@@ -607,7 +676,7 @@ export function AdminDashboardClient({
                             "Report dismissed & logged to audit_log.",
                           )
                         }
-                        className="min-h-9 rounded-lg border border-gray-300 bg-white px-3 font-semibold text-gray-700"
+                        className="min-h-9 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-3 font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)] disabled:opacity-55"
                       >
                         Dismiss
                       </button>
@@ -627,7 +696,7 @@ export function AdminDashboardClient({
                             "Urgent safety suspension applied immediately on reported user!",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-red-600 px-3 font-bold text-white"
+                        className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
                       >
                         Urgent Suspend Reported User
                       </button>
@@ -642,20 +711,24 @@ export function AdminDashboardClient({
 
       {/* TAB 6: Audit Log */}
       {tab === "audit" ? (
-        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <ul className="divide-y divide-gray-100 text-xs">
+        <section className="luxury-card p-5 sm:p-6">
+          <ul className="divide-y divide-[var(--border)] text-xs">
             {auditLogs.map((log) => (
               <li
                 key={log.id}
-                className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <span className="font-mono font-bold text-gray-900">{log.action}</span>
-                  <span className="ml-2 text-gray-600">
+                  <span className="font-mono-tech font-semibold text-[var(--ink)]">
+                    {log.action}
+                  </span>
+                  <span className="ml-2 text-[var(--ink-muted)]">
                     {log.target_type} ({log.target_id?.slice(0, 8) ?? "—"})
                   </span>
                 </div>
-                <span className="text-gray-400">{formatLagosDateTime(log.created_at)}</span>
+                <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                  {formatLagosDateTime(log.created_at)}
+                </span>
               </li>
             ))}
           </ul>

@@ -123,63 +123,77 @@ export function GuarantorConfirmClient({
 
   if (status === "confirmed") {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-white p-6 text-center shadow-sm">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-[#0B6E4F]" />
-        <h2 className="mt-3 text-xl font-bold text-gray-900">
-          Guarantor Confirmation Complete
+      <section className="luxury-card p-7 text-center sm:p-8">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] text-[var(--brand)]">
+          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <p className="font-mono-tech mt-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--brand)]">
+          02 — GUARANTOR CONFIRMED
+        </p>
+        <h2 className="font-serif-display mt-1.5 text-3xl font-semibold text-[var(--ink)]">
+          Confirmation Complete
         </h2>
-        <p className="mt-2 text-sm text-gray-600">
-          Thank you, <strong>{guarantorName}</strong>. You have confirmed{" "}
-          <strong>{artisanFullName}</strong> ({artisanTrade.replace("_", " ")} in{" "}
+        <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+          Thank you, <strong className="text-[var(--ink)]">{guarantorName}</strong>. You have respectfully
+          vouched for <strong className="text-[var(--ink)]">{artisanFullName}</strong> (
+          <span className="capitalize">{artisanTrade.replace("_", " ")}</span> in{" "}
           {artisanWorkArea}) on Oníṣẹ́ ọwọ́.
         </p>
         {confirmedAt ? (
-          <p className="mt-3 text-xs text-gray-500">
+          <p className="font-mono-tech mt-4 inline-block rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1 text-[11px] text-[var(--ink-muted)]">
             Confirmed at {formatLagosDateTime(confirmedAt)}
           </p>
         ) : null}
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="space-y-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+    <section className="luxury-card space-y-5 p-6 sm:p-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#0B6E4F]">
-          Guarantor Confirmation
+        <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+          02 — GUARANTOR
         </p>
-        <h1 className="mt-1 text-xl font-extrabold text-gray-900">
-          Hello {guarantorName}
+        <h1 className="font-serif-display mt-1.5 text-3xl font-semibold tracking-tight text-[var(--ink)]">
+          Hello, <span className="italic text-[var(--brand)]">{guarantorName}</span>
         </h1>
-        <p className="mt-1.5 text-sm leading-relaxed text-gray-700">
-          <strong>{artisanFullName}</strong> ({artisanTrade.replace("_", " ")} in{" "}
-          {artisanWorkArea}) has listed you as their guarantor on{" "}
-          <strong>Oníṣẹ́ ọwọ́</strong>.
+        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <strong className="text-[var(--ink)]">{artisanFullName}</strong> (
+          <span className="capitalize">{artisanTrade.replace("_", " ")}</span> in{" "}
+          {artisanWorkArea}) has listed you as their character guarantor on{" "}
+          <strong className="text-[var(--ink)]">Oníṣẹ́ ọwọ́</strong>.
         </p>
       </div>
 
       {/* Short Privacy Notice */}
-      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-xs leading-relaxed text-gray-700">
-        <div className="flex items-center gap-1.5 font-bold text-gray-900">
-          <ShieldCheck className="h-4 w-4 text-[#0B6E4F]" />
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+        <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
+          <ShieldCheck className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
           Short Privacy Notice (NDPA 2023)
         </div>
         <p className="mt-1.5">
-          We collected your name and mobile number ({maskedPhone}) solely to confirm that
+          We collected your name and mobile number (
+          <span className="font-mono-tech text-[var(--ink)]">{maskedPhone}</span>) solely to confirm that
           you know this artisan and vouch for their identity for platform safety. We never
           display your phone number to customers, never use it for marketing, and will
           erase it if the artisan deletes their account or upon your request.
         </p>
       </div>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 p-3.5 text-sm text-gray-800">
+      <label
+        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition ${
+          privacyAccepted
+            ? "border-[var(--brand)] bg-[var(--brand-soft)]/55 text-[var(--ink)]"
+            : "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)] hover:bg-[var(--surface-elevated)]"
+        }`}
+      >
         <input
           type="checkbox"
           checked={privacyAccepted}
           onChange={(e) => setPrivacyAccepted(e.target.checked)}
-          className="mt-0.5 h-5 w-5 shrink-0 rounded border-gray-400 text-[#0B6E4F] focus:ring-[#0B6E4F]"
+          className="mt-0.5 h-5 w-5 shrink-0 rounded border-[var(--border)] accent-[var(--brand)]"
         />
-        <span>
+        <span className="leading-relaxed">
           I have read the privacy notice and confirm that I know{" "}
           <strong>{artisanFullName}</strong> personally.
         </span>
@@ -188,16 +202,16 @@ export function GuarantorConfirmClient({
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+          className="rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]"
         >
           {error}
         </div>
       ) : null}
 
       {devOtpPreview ? (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950">
-          <strong>Local dev mode OTP:</strong>{" "}
-          <span className="font-mono text-base font-bold tracking-widest">
+        <div className="rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-3.5 text-xs text-[var(--ink)]">
+          <span className="font-semibold text-[var(--accent)]">Local dev mode OTP:</span>{" "}
+          <span className="font-mono-tech text-base font-bold tracking-widest text-[var(--ink)]">
             {devOtpPreview}
           </span>
         </div>
@@ -208,7 +222,7 @@ export function GuarantorConfirmClient({
           type="button"
           disabled={!privacyAccepted || busy || cooldown > 0}
           onClick={handleSendOtp}
-          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-3 text-base font-semibold text-white transition hover:bg-[#08523B] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
         >
           {busy
             ? "Sending one-time code..."
@@ -217,11 +231,18 @@ export function GuarantorConfirmClient({
       ) : (
         <form onSubmit={handleConfirm} className="space-y-4">
           <div>
-            <label htmlFor="guarantor-otp" className="mb-1.5 block text-sm font-semibold text-gray-800">
-              Enter the 6-digit SMS code sent to {maskedPhone}
+            <label
+              htmlFor="guarantor-otp"
+              className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+            >
+              Enter the 6-digit SMS code sent to{" "}
+              <span className="font-mono-tech">{maskedPhone}</span>
             </label>
             <div className="relative flex items-center">
-              <KeyRound className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#0B6E4F]" />
+              <KeyRound
+                className="pointer-events-none absolute left-3.5 h-4 w-4 text-[var(--brand)]"
+                aria-hidden="true"
+              />
               <input
                 id="guarantor-otp"
                 type="text"
@@ -232,7 +253,7 @@ export function GuarantorConfirmClient({
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="123456"
-                className="min-h-12 w-full rounded-xl border border-gray-300 pl-10 pr-4 text-center text-xl font-bold tracking-[0.35em] focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                className="luxury-input font-mono-tech min-h-12 w-full pl-10 pr-4 text-center text-xl font-bold tracking-[0.35em]"
               />
             </div>
           </div>
@@ -240,7 +261,7 @@ export function GuarantorConfirmClient({
           <button
             type="submit"
             disabled={busy || otp.length !== 6 || !privacyAccepted}
-            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-3 text-base font-semibold text-white transition hover:bg-[#08523B] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
           >
             {busy ? "Confirming..." : "Confirm as Guarantor"}
           </button>
@@ -249,12 +270,12 @@ export function GuarantorConfirmClient({
             type="button"
             disabled={busy || cooldown > 0}
             onClick={handleSendOtp}
-            className="w-full text-center text-xs font-medium text-gray-600 underline hover:text-gray-900 disabled:no-underline disabled:opacity-50"
+            className="w-full text-center text-xs font-semibold text-[var(--ink-muted)] underline transition hover:text-[var(--ink)] disabled:no-underline disabled:opacity-50"
           >
             {cooldown > 0 ? `Resend available in ${cooldown}s` : "Resend one-time code"}
           </button>
         </form>
       )}
-    </div>
+    </section>
   );
 }
