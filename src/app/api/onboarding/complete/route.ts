@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
       const fbSession = await getActiveFirebaseSession();
       if (!fbSession || !fbSession.idToken) {
         return NextResponse.json(
-          { error: "Please sign in with Google or Email & Password first." },
+          { error: "Please sign in with Google first." },
           { status: 401 },
         );
       }

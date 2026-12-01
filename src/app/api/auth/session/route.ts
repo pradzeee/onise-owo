@@ -12,6 +12,7 @@ import {
   verifyFirebaseIdToken,
   type FirebaseUserProfileDoc,
 } from "@/lib/firebase/server";
+import { syncFirebaseUserToSupabaseSession } from "@/lib/firebase/supabase-bridge";
 import { logger } from "@/lib/logger";
 
 const VALID_TRADE_IDS = TRADES.map((t) => t.id) as [ArtisanTrade, ...ArtisanTrade[]];
@@ -143,6 +144,23 @@ export async function POST(request: NextRequest) {
 
       const nowIso = new Date().toISOString();
       const safeName = normalizeDisplayName(displayName ?? verified.name, verified.email);
+
+      const bridgeSignup = await syncFirebaseUserToSupabaseSession({
+        firebaseUid: verified.uid,
+        email: verified.email,
+        displayName: safeName,
+        mode: "signup",
+        role,
+        trade,
+      });
+
+      if (bridgeSignup.handled && bridgeSignup.errorMessage) {
+        return NextResponse.json(
+          { error: bridgeSignup.errorMessage },
+          { status: bridgeSignup.errorStatus ?? 400 },
+        );
+      }
+
       const newProfile: FirebaseUserProfileDoc = {
         uid: verified.uid,
         email: verified.email,
@@ -184,12 +202,29 @@ export async function POST(request: NextRequest) {
         uid: verified.uid,
         role,
         provider: verified.signInProvider,
+        supabaseBridged: bridgeSignup.handled,
       });
 
       return NextResponse.json({
         ok: true,
-        nextPath: role === "artisan" ? "/artisan/onboarding" : "/dashboard",
+        nextPath: bridgeSignup.nextPath ?? (role === "artisan" ? "/artisan/onboarding" : "/dashboard"),
       });
+    }
+
+    const bridgeLogin = await syncFirebaseUserToSupabaseSession({
+      firebaseUid: verified.uid,
+      email: verified.email,
+      displayName: normalizeDisplayName(existingDoc?.displayName || verified.name, verified.email),
+      mode,
+      existingFirestoreRole: existingDoc?.role,
+      existingFirestoreTrade: existingDoc?.trade,
+    });
+
+    if (bridgeLogin.handled && bridgeLogin.errorMessage) {
+      return NextResponse.json(
+        { error: bridgeLogin.errorMessage },
+        { status: bridgeLogin.errorStatus ?? 400 },
+      );
     }
 
     // Login or silent token refresh flow
@@ -212,11 +247,12 @@ export async function POST(request: NextRequest) {
         uid: verified.uid,
         role: existingDoc.role,
         provider: verified.signInProvider,
+        supabaseBridged: bridgeLogin.handled,
       });
 
       return NextResponse.json({
         ok: true,
-        nextPath: "/dashboard",
+        nextPath: bridgeLogin.nextPath ?? "/dashboard",
       });
     }
 
@@ -236,7 +272,7 @@ export async function POST(request: NextRequest) {
         },
         idToken,
       );
-      return NextResponse.json({ ok: true, nextPath: "/dashboard" });
+      return NextResponse.json({ ok: true, nextPath: bridgeLogin.nextPath ?? "/dashboard" });
     }
 
     // Brand-new Google user logging in from /login -> route smoothly to /onboarding
@@ -258,11 +294,12 @@ export async function POST(request: NextRequest) {
     logger.info("auth.firebase_onboarding_needed", {
       uid: verified.uid,
       provider: verified.signInProvider,
+      supabaseBridged: bridgeLogin.handled,
     });
 
     return NextResponse.json({
       ok: true,
-      nextPath: "/onboarding",
+      nextPath: bridgeLogin.nextPath ?? "/onboarding",
     });
   } catch (err) {
     logger.error("auth.firebase_session_exception", {

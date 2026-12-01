@@ -3,6 +3,7 @@ import path from "path";
 import type { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { isGoogleSignInProvider, normalizeDisplayName } from "@/lib/firebase/server";
+import { syncFirebaseUserToSupabaseSession } from "@/lib/firebase/supabase-bridge";
 import {
   hasPlausibleFirebaseTokenCookie,
   signFirebaseSessionCookie,
@@ -129,5 +130,24 @@ describe("Standardized Firebase Auth Session & Firestore Security", () => {
     expect(isGoogleSignInProvider("phone")).toBe(false);
     expect(isGoogleSignInProvider("")).toBe(false);
     expect(isGoogleSignInProvider(undefined)).toBe(false);
+  });
+
+  it("skips Supabase bridge cleanly when Supabase credentials are not active", async () => {
+    const prevUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const prevAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    const result = await syncFirebaseUserToSupabaseSession({
+      firebaseUid: "fb-uid-1",
+      email: "user@gmail.com",
+      displayName: "Adeola Test",
+      mode: "login",
+    });
+
+    expect(result).toEqual({ handled: false });
+
+    if (prevUrl !== undefined) process.env.NEXT_PUBLIC_SUPABASE_URL = prevUrl;
+    if (prevAnon !== undefined) process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = prevAnon;
   });
 });
