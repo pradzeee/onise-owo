@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, FilePlus2 } from "lucide-react";
 import { CreateJobForm } from "@/components/CreateJobForm";
 import { Header } from "@/components/Header";
 import { TRADES, type ArtisanTrade } from "@/lib/constants";
@@ -59,26 +59,39 @@ export default async function NewJobPage({
   const parsedLng = sp.lng ? Number(sp.lng) : undefined;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col">
       <Header isAuthenticated roleLabel={profile.role} />
 
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-        <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs sm:p-6">
-          <Link
-            href="/find"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-200 hover:text-gray-900"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to nearby artisans
-          </Link>
-          <h1 className="mt-3 text-xl font-black tracking-tight text-gray-900 sm:text-2xl">
-            Create a Job Request
-          </h1>
-          <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-            Describe the job, add up to 3 photos, and pin your address. Your exact street
-            address is kept private until an artisan accepts.
-          </p>
-        </div>
+        <section className="luxury-card p-5 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/find"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:border-[var(--brand)]/40 hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to nearby artisans
+            </Link>
+            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+              02 — JOB LEDGER
+            </span>
+          </div>
+
+          <div className="mt-4 flex items-start gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] text-[var(--brand)]">
+              <FilePlus2 className="h-5 w-5" />
+            </span>
+            <div>
+              <h1 className="font-serif-display text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
+                Create a Job Request
+              </h1>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                Describe the job, add up to 3 photos, and pin your address. Your exact street
+                address is kept private until an artisan accepts.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <CreateJobForm
           initialTrade={validTrade}

@@ -3,7 +3,14 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { MapPin, Navigation, ShieldCheck, Star } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  MapPin,
+  Navigation,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
 import { TRADES, type ArtisanTrade, type NearbyArtisanResult } from "@/lib/constants";
 import {
   DEFAULT_NIGERIA_CENTER,
@@ -18,7 +25,7 @@ const NearbyArtisansMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-72 w-full items-center justify-center rounded-2xl border border-gray-200 bg-gray-100 text-xs text-gray-500 sm:h-80">
+      <div className="flex h-72 w-full items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] font-mono-tech text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] sm:h-80">
         Loading OpenStreetMap...
       </div>
     ),
@@ -38,6 +45,8 @@ export function FindArtisansClient({
   const [loading, setLoading] = useState(false);
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const activeTradeMeta = TRADES.find((t) => t.id === trade);
 
   const fetchNearby = useCallback(
     async (nextTrade: ArtisanTrade, targetCoords: { lat: number; lng: number }) => {
@@ -132,44 +141,54 @@ export function FindArtisansClient({
   return (
     <div className="space-y-5">
       {/* Trade selector */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-wide text-gray-500">
-          1. Pick a trade
-        </p>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {TRADES.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTrade(t.id)}
-              className={`min-h-10 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
-                trade === t.id
-                  ? "bg-[#0B6E4F] text-white"
-                  : "border border-gray-200 bg-gray-50 text-gray-800 hover:bg-gray-100"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+      <section className="luxury-card p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+            STEP 01 • PICK A TRADE
+          </p>
+          {activeTradeMeta ? (
+            <span className="text-xs text-[var(--ink-muted)]">
+              {activeTradeMeta.description}
+            </span>
+          ) : null}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {TRADES.map((t) => {
+            const active = trade === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTrade(t.id)}
+                className={`min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  active
+                    ? "border border-[var(--brand)] bg-[var(--brand)] text-white shadow-xs"
+                    : "border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)] hover:border-[var(--brand)]/40 hover:bg-[var(--surface-elevated)]"
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
       </section>
 
       {/* Location permission step */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-wide text-gray-500">
-          2. Choose search area (within 10 km)
+      <section className="luxury-card p-5">
+        <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+          STEP 02 • SEARCH AREA (WITHIN 10 KM)
         </p>
-        <p className="mt-1 text-xs text-gray-600">
+        <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
           We ask browser permission before reading your location and round it to ~100 m
           with no location history stored.
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2.5">
+        <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             disabled={locating}
             onClick={handleRequestBrowserLocation}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0B6E4F] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#08523B] disabled:opacity-60"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.98] disabled:opacity-60"
           >
             <Navigation className="h-4 w-4" />
             {locating ? "Getting location..." : "Use my current location"}
@@ -182,7 +201,7 @@ export function FindArtisansClient({
               const found = NIGERIA_CITY_PRESETS.find((p) => p.label === e.target.value);
               if (found) handleSelectPreset(found);
             }}
-            className="min-h-11 rounded-xl border border-gray-300 bg-white px-3 text-xs font-medium text-gray-800 focus:border-[#0B6E4F] focus:outline-none"
+            className="luxury-input min-h-11 px-3.5 text-xs font-medium"
           >
             <option value="" disabled>
               Or pick an area in Nigeria...
@@ -196,17 +215,20 @@ export function FindArtisansClient({
         </div>
 
         {locationLabel ? (
-          <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-[#08523B]">
-            <MapPin className="h-3.5 w-3.5" />
-            Searching within 10 km of: <strong>{locationLabel}</strong>
-          </p>
+          <div className="mt-3.5 inline-flex items-center gap-2 rounded-xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] px-3.5 py-2 text-xs text-[var(--brand)]">
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <span>
+              Searching within <span className="font-mono-tech font-semibold">10 km</span>{" "}
+              of <strong className="text-[var(--ink)]">{locationLabel}</strong>
+            </span>
+          </div>
         ) : null}
       </section>
 
       {error ? (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
+          className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs font-medium text-[var(--danger)]"
         >
           {error}
         </div>
@@ -222,43 +244,49 @@ export function FindArtisansClient({
             onSelectArtisan={setSelectedId}
           />
 
-          <section className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-gray-900">
-                Verified Online Artisans ({artisans.length})
+          <section className="space-y-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-serif-display text-xl font-semibold text-[var(--ink)] sm:text-2xl">
+                Verified Online Artisans{" "}
+                <span className="font-mono-tech text-sm font-semibold text-[var(--brand)]">
+                  ({artisans.length})
+                </span>
               </h2>
-              <span className="text-[11px] text-gray-500">
-                Sorted by distance, then rating
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                Sorted by distance • rating
               </span>
             </div>
 
-            <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-[#EBF7F2]/70 p-3 text-xs text-[#08523B]">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
-              <div className="flex flex-1 flex-wrap items-center justify-between gap-2">
-                <p>
+            <div className="flex items-start gap-3 rounded-2xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] p-3.5 text-xs">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" />
+              <div className="flex flex-1 flex-wrap items-center justify-between gap-2.5">
+                <p className="leading-relaxed text-[var(--ink)]">
                   Artisan phone numbers and your exact address stay hidden until a job is
                   accepted.
                 </p>
                 {artisans.length > 0 ? (
                   <Link
                     href={`/jobs/new?trade=${encodeURIComponent(trade)}&lat=${coords.lat}&lng=${coords.lng}&area=${encodeURIComponent(locationLabel)}`}
-                    className="inline-flex min-h-9 shrink-0 items-center rounded-lg bg-[#0B6E4F] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#08523B]"
+                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
                   >
                     Request nearest 3
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 ) : null}
               </div>
             </div>
 
             {loading ? (
-              <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-sm text-gray-500">
+              <div className="luxury-card p-7 text-center text-sm text-[var(--ink-muted)]">
                 Searching verified artisans within 10 km...
               </div>
             ) : artisans.length === 0 ? (
-              <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-sm text-gray-600">
+              <div className="luxury-card p-7 text-center text-sm text-[var(--ink-muted)]">
                 No verified, Online{" "}
-                <strong className="capitalize">{trade.replace("_", " ")}s</strong> found
-                within 10 km right now. Try another trade or area.
+                <strong className="capitalize text-[var(--ink)]">
+                  {trade.replace("_", " ")}s
+                </strong>{" "}
+                found within 10 km right now. Try another trade or area.
               </div>
             ) : (
               <div className="space-y-3">
@@ -269,15 +297,16 @@ export function FindArtisansClient({
                     .join("")
                     .slice(0, 2)
                     .toUpperCase();
+                  const isSelected = selectedId === artisan.artisan_id;
 
                   return (
                     <article
                       key={artisan.artisan_id}
                       onClick={() => setSelectedId(artisan.artisan_id)}
-                      className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-4 shadow-xs transition ${
-                        selectedId === artisan.artisan_id
-                          ? "border-[#0B6E4F] ring-2 ring-[#0B6E4F]/15"
-                          : "border-gray-200 hover:border-gray-300"
+                      className={`luxury-card flex cursor-pointer items-center gap-3.5 p-4 transition sm:p-5 ${
+                        isSelected
+                          ? "border-[var(--brand)] ring-2 ring-[var(--brand)]/20"
+                          : "hover:border-[var(--brand)]/40"
                       }`}
                     >
                       {artisan.photo_url ? (
@@ -285,54 +314,64 @@ export function FindArtisansClient({
                         <img
                           src={artisan.photo_url}
                           alt={artisan.full_name}
-                          className="h-14 w-14 shrink-0 rounded-full border border-gray-200 object-cover"
+                          className="h-14 w-14 shrink-0 rounded-full border border-[var(--border)] object-cover"
                         />
                       ) : (
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#EBF7F2] text-sm font-bold text-[#08523B]">
+                        <div className="font-serif-display flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[var(--brand)]/25 bg-[var(--brand-soft)] text-base font-semibold text-[var(--brand)]">
                           {initials}
                         </div>
                       )}
 
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="truncate text-sm font-bold text-gray-900">
-                            {artisan.full_name}
-                          </h3>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                            <ShieldCheck className="h-3 w-3" />
-                            Verified
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex min-w-0 flex-wrap items-center gap-2">
+                            <h3 className="truncate text-sm font-bold text-[var(--ink)] sm:text-base">
+                              {artisan.full_name}
+                            </h3>
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--brand)]/25 bg-[var(--brand-soft)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--brand)]">
+                              <ShieldCheck className="h-3 w-3" />
+                              Verified
+                            </span>
+                          </div>
+
+                          <span className="font-mono-tech inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink)]">
+                            {formatDistanceMeters(artisan.distance_meters)}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-xs text-gray-600">
-                          {artisan.work_area} •{" "}
-                          <strong>{formatDistanceMeters(artisan.distance_meters)}</strong>
+
+                        <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                          {artisan.work_area}
                         </p>
-                        <div className="mt-1 flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1 text-xs font-semibold text-amber-700">
-                            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+
+                        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 text-xs">
+                            <Star className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]" />
                             {artisan.rating_count > 0 ? (
-                              <span>
-                                {artisan.rating_avg.toFixed(1)} ({artisan.rating_count}{" "}
-                                reviews)
+                              <span className="font-mono-tech font-semibold text-[var(--accent)]">
+                                {artisan.rating_avg.toFixed(1)}{" "}
+                                <span className="font-sans font-normal text-[var(--ink-muted)]">
+                                  ({artisan.rating_count} reviews)
+                                </span>
                               </span>
                             ) : (
-                              <span className="text-gray-500 font-normal">
+                              <span className="text-[var(--ink-muted)]">
                                 New verified artisan
                               </span>
                             )}
                           </div>
+
                           <div className="flex items-center gap-2">
                             <Link
                               href={`/artisans/${encodeURIComponent(artisan.artisan_id)}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex min-h-9 items-center rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                              className="inline-flex min-h-9 items-center rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition hover:bg-[var(--surface-elevated)]"
                             >
                               Profile
                             </Link>
                             <Link
                               href={`/jobs/new?trade=${encodeURIComponent(trade)}&lat=${coords.lat}&lng=${coords.lng}&area=${encodeURIComponent(locationLabel)}&artisanId=${encodeURIComponent(artisan.artisan_id)}&artisanName=${encodeURIComponent(artisan.full_name)}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex min-h-9 items-center rounded-lg border border-[#0B6E4F] bg-white px-3 py-1 text-xs font-bold text-[#0B6E4F] hover:bg-[#EBF7F2]"
+                              className="inline-flex min-h-9 items-center rounded-xl border border-[var(--brand)]/40 bg-[var(--brand-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--brand)] transition hover:bg-[var(--brand)] hover:text-white"
                             >
                               Request
                             </Link>
@@ -347,9 +386,14 @@ export function FindArtisansClient({
           </section>
         </>
       ) : (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-600">
-          Tap <strong>Use my current location</strong> or select a Nigerian area above to
-          see verified, Online artisans within 10 km.
+        <div className="luxury-card border-dashed p-8 text-center">
+          <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--accent)]">
+            <Compass className="h-5 w-5" />
+          </span>
+          <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+            Tap <strong className="text-[var(--ink)]">Use my current location</strong> or
+            select a Nigerian area above to see verified, Online artisans within 10 km.
+          </p>
         </div>
       )}
     </div>

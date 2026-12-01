@@ -50,32 +50,39 @@ export default async function FindArtisansPage({
     : "plumber";
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#F8FAF9]">
+    <div className="ambient-canvas flex min-h-dvh flex-col">
       <Header isAuthenticated roleLabel={profile.role} />
 
       <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs sm:p-6">
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-200 hover:text-gray-900"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to dashboard
-          </Link>
-          <div className="mt-3 flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF7F2] text-[#0B6E4F]">
-              <Search className="h-4.5 w-4.5" />
+        <section className="luxury-card p-5 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] transition hover:border-[var(--brand)]/40 hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to dashboard
+            </Link>
+            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+              01 — DISCOVERY
+            </span>
+          </div>
+
+          <div className="mt-4 flex items-start gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--brand)]/25 bg-[var(--brand-soft)] text-[var(--brand)]">
+              <Search className="h-5 w-5" />
             </span>
             <div>
-              <h1 className="text-xl font-black tracking-tight text-gray-900 sm:text-2xl">
+              <h1 className="font-serif-display text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
                 Find Nearby Verified Artisans
               </h1>
-              <p className="mt-0.5 text-xs text-gray-500 sm:text-sm">
-                Showing verified, Online artisans within 10 km, sorted by distance then rating.
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                Showing identity-verified, Online artisans within 10 km, ranked by proximity
+                and client rating.
               </p>
             </div>
           </div>
-        </div>
+        </section>
 
         <FindArtisansClient initialTrade={initialTrade} />
       </main>
