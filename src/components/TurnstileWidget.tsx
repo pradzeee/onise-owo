@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 declare global {
   interface Window {
@@ -28,6 +29,7 @@ interface TurnstileWidgetProps {
 }
 
 export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWidgetProps) {
+  const { theme } = useTheme();
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
   const devFallbackAllowed =
     process.env.NODE_ENV !== "production" &&
@@ -35,6 +37,8 @@ export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWid
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const onTokenChangeRef = useRef(onTokenChange);
+  onTokenChangeRef.current = onTokenChange;
   const [devChecked, setDevChecked] = useState(false);
 
   // Reset widget when parent bumps resetSignal (e.g. after failed submit or resend)
@@ -42,12 +46,12 @@ export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWid
     if (resetSignal === 0) return;
     if (siteKey && window.turnstile && widgetIdRef.current) {
       window.turnstile.reset(widgetIdRef.current);
-      onTokenChange("");
+      onTokenChangeRef.current("");
     } else if (!siteKey && devFallbackAllowed) {
       setDevChecked(false);
-      onTokenChange("");
+      onTokenChangeRef.current("");
     }
-  }, [resetSignal, siteKey, devFallbackAllowed, onTokenChange]);
+  }, [resetSignal, siteKey, devFallbackAllowed]);
 
   useEffect(() => {
     if (!siteKey) return;
@@ -60,10 +64,10 @@ export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWid
 
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: "light",
-        callback: (token: string) => onTokenChange(token),
-        "expired-callback": () => onTokenChange(""),
-        "error-callback": () => onTokenChange(""),
+        theme: theme === "light" ? "light" : "dark",
+        callback: (token: string) => onTokenChangeRef.current(token),
+        "expired-callback": () => onTokenChangeRef.current(""),
+        "error-callback": () => onTokenChangeRef.current(""),
       });
     };
 
@@ -92,13 +96,14 @@ export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWid
       if (widgetIdRef.current && window.turnstile) {
         window.turnstile.remove(widgetIdRef.current);
         widgetIdRef.current = null;
+        onTokenChangeRef.current("");
       }
     };
-  }, [siteKey, onTokenChange]);
+  }, [siteKey, theme]);
 
   if (siteKey) {
     return (
-      <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
         <div ref={containerRef} className="min-h-[65px]" />
       </div>
     );
@@ -106,7 +111,7 @@ export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWid
 
   if (devFallbackAllowed) {
     return (
-      <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-amber-300 bg-amber-50/70 p-3.5 text-sm text-gray-800">
+      <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-3.5 text-sm text-[var(--ink)]">
         <input
           type="checkbox"
           checked={devChecked}
@@ -115,11 +120,11 @@ export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWid
             setDevChecked(next);
             onTokenChange(next ? "dev-captcha-passed" : "");
           }}
-          className="h-5 w-5 rounded border-gray-400 text-[#0B6E4F] focus:ring-[#0B6E4F]"
+          className="h-5 w-5 rounded border-[var(--border)] bg-[var(--surface)] accent-[var(--brand)] focus:ring-[var(--brand)]"
         />
         <span className="flex flex-1 items-center justify-between gap-2">
           <span className="font-medium">I am human (Dev CAPTCHA)</span>
-          <span className="inline-flex items-center gap-1 text-xs text-amber-800">
+          <span className="font-mono-tech inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-[var(--accent)]">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Local dev only
           </span>
@@ -129,12 +134,12 @@ export function TurnstileWidget({ onTokenChange, resetSignal = 0 }: TurnstileWid
   }
 
   return (
-    <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+    <div className="flex items-start gap-2.5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 p-3 text-xs text-[var(--danger)]">
       <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <p>
         CAPTCHA is not configured. Set{" "}
-        <code className="font-mono">NEXT_PUBLIC_TURNSTILE_SITE_KEY</code> and{" "}
-        <code className="font-mono">TURNSTILE_SECRET_KEY</code> in your environment.
+        <code className="font-mono-tech">NEXT_PUBLIC_TURNSTILE_SITE_KEY</code> and{" "}
+        <code className="font-mono-tech">TURNSTILE_SECRET_KEY</code> in your environment.
       </p>
     </div>
   );

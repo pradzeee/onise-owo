@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Download, PauseCircle, Phone, PlayCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  Download,
+  PauseCircle,
+  Phone,
+  PlayCircle,
+  Trash2,
+} from "lucide-react";
 import type { AccountStatus, UserRole } from "@/lib/constants";
 import { AccountDeletionFlow } from "./AccountDeletionFlow";
 
@@ -105,43 +112,60 @@ export function SettingsClient({
   return (
     <div className="space-y-6">
       {/* 1. Nigerian Phone Number Management */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex items-center gap-2">
-          <Phone className="h-5 w-5 text-[#0B6E4F]" />
-          <h2 className="text-base font-bold text-gray-900">Nigerian Mobile Phone</h2>
+      <section id="phone" className="luxury-card scroll-mt-24 p-5 sm:p-6">
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--brand)]/20 bg-[var(--brand-soft)] text-[var(--brand)]">
+            <Phone className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+              CONTACT TELEMETRY
+            </p>
+            <h2 className="font-serif-display mt-0.5 text-xl font-semibold text-[var(--ink)]">
+              Nigerian Mobile Phone
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              Add or update your 11-digit Nigerian phone number to receive SMS notifications
+              for job requests, quotes, and instant safety alerts.
+            </p>
+          </div>
         </div>
-        <p className="mt-1 text-xs leading-relaxed text-gray-600">
-          Add or update your 11-digit Nigerian phone number to receive SMS notifications for job requests,
-          quotes, and instant safety alerts.
-        </p>
 
         {savedPhone ? (
-          <div className="mt-3 flex items-center justify-between rounded-xl bg-gray-50 px-3.5 py-2.5 text-xs">
-            <span className="text-gray-600">Current linked phone:</span>
-            <span className="font-mono font-bold text-gray-900">{savedPhone}</span>
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-xs">
+            <span className="text-[var(--ink-muted)]">Current linked phone</span>
+            <span className="font-mono-tech font-semibold text-[var(--ink)]">
+              {savedPhone}
+            </span>
           </div>
         ) : null}
 
         {phoneSuccess ? (
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-200 bg-[#EBF7F2] p-3 text-xs text-[#08523B]">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <div className="mt-3.5 flex items-center gap-2 rounded-xl border border-[var(--brand)]/30 bg-[var(--brand-soft)] p-3 text-xs text-[var(--brand)]">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
             <p>{phoneSuccess}</p>
           </div>
         ) : null}
 
         {phoneError ? (
-          <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+          <div
+            role="alert"
+            className="mt-3.5 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger)]/10 p-3 text-xs text-[var(--danger)]"
+          >
             {phoneError}
           </div>
         ) : null}
 
         <form onSubmit={handleSavePhone} className="mt-4 space-y-3">
           <div>
-            <label htmlFor="phoneInput" className="mb-1 block text-xs font-semibold text-gray-700">
+            <label
+              htmlFor="phoneInput"
+              className="mb-1.5 block text-xs font-semibold text-[var(--ink)]"
+            >
               {savedPhone ? "Change Mobile Number" : "Enter Mobile Number"}
             </label>
             <div className="relative flex items-center">
-              <span className="pointer-events-none absolute left-3 flex items-center gap-1 text-xs font-semibold text-gray-600">
+              <span className="pointer-events-none absolute left-3.5 flex items-center gap-1 text-xs font-semibold text-[var(--ink-muted)]">
                 🇳🇬 +234
               </span>
               <input
@@ -152,10 +176,10 @@ export function SettingsClient({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
-                className="min-h-11 w-full rounded-xl border border-gray-300 bg-white pl-20 pr-3 text-sm text-gray-900 focus:border-[#0B6E4F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F]/20"
+                className="luxury-input min-h-11 w-full pl-20 pr-3.5 text-sm"
               />
             </div>
-            <p className="mt-1 text-[11px] text-gray-500">
+            <p className="mt-1.5 text-[11px] text-[var(--ink-muted)]">
               Standard Nigerian networks supported (MTN, Airtel, Glo, 9mobile).
             </p>
           </div>
@@ -163,52 +187,73 @@ export function SettingsClient({
           <button
             type="submit"
             disabled={phoneSaving || !phone}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#0B6E4F] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#08523B] disabled:opacity-60"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-60"
           >
-            {phoneSaving ? "Saving..." : savedPhone ? "Update Phone Number" : "Save Phone Number"}
+            {phoneSaving
+              ? "Saving..."
+              : savedPhone
+                ? "Update Phone Number"
+                : "Save Phone Number"}
           </button>
         </form>
       </section>
 
       {/* 2. Download My Data */}
-      <section className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
-            <Download className="h-4 w-4 text-[#0B6E4F]" />
-            Download My Data
-          </h2>
-          <p className="mt-1 text-xs leading-relaxed text-gray-600">
-            Download a JSON copy of your profile, consents, jobs, quotes, messages sent,
-            payments (no card details), and reviews under Nigeria&apos;s NDPA 2023.
-          </p>
+      <section
+        id="export"
+        className="luxury-card flex scroll-mt-24 flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+      >
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--brand)]/20 bg-[var(--brand-soft)] text-[var(--brand)]">
+            <Download className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="font-serif-display text-xl font-semibold text-[var(--ink)]">
+              Download My Data
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              Download a JSON copy of your profile, consents, jobs, quotes, messages sent,
+              payments (no card details), and reviews under Nigeria&apos;s NDPA 2023.
+            </p>
+          </div>
         </div>
         <a
           href="/api/account/export"
           download
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0B6E4F] px-4 py-2 text-xs font-bold text-white hover:bg-[#08523B]"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
         >
-          <Download className="h-4 w-4" />
+          <Download className="h-4 w-4" aria-hidden="true" />
           Download JSON
         </a>
       </section>
 
       {/* 3. Artisan Pause Account */}
       {role === "artisan" ? (
-        <section className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="flex items-center gap-2 text-base font-bold text-gray-900">
+        <section id="pause" className="luxury-card scroll-mt-24 space-y-3 p-5 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                  accountStatus === "paused"
+                    ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--brand)]/20 bg-[var(--brand-soft)] text-[var(--brand)]"
+                }`}
+              >
                 {accountStatus === "paused" ? (
-                  <PlayCircle className="h-4 w-4 text-amber-600" />
+                  <PlayCircle className="h-4 w-4" aria-hidden="true" />
                 ) : (
-                  <PauseCircle className="h-4 w-4 text-[#0B6E4F]" />
+                  <PauseCircle className="h-4 w-4" aria-hidden="true" />
                 )}
-                Pause My Artisan Account
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                Need a break? Pausing immediately sets you Offline and hides you from
-                search without losing your verification or reviews.
-              </p>
+              </span>
+              <div>
+                <h2 className="font-serif-display text-xl font-semibold text-[var(--ink)]">
+                  Pause My Artisan Account
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  Need a break? Pausing immediately sets you Offline and hides you from
+                  search without losing your verification or reviews.
+                </p>
+              </div>
             </div>
             <button
               type="button"
@@ -216,18 +261,18 @@ export function SettingsClient({
               onClick={() => handleTogglePause(accountStatus !== "paused")}
               className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition disabled:opacity-60 ${
                 accountStatus === "paused"
-                  ? "bg-[#0B6E4F] text-white hover:bg-[#08523B]"
-                  : "border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100"
+                  ? "bg-[var(--brand)] text-white shadow-xs hover:bg-[var(--brand-dark)]"
+                  : "border border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)] hover:opacity-90"
               }`}
             >
               {accountStatus === "paused" ? (
                 <>
-                  <PlayCircle className="h-4 w-4" />
+                  <PlayCircle className="h-4 w-4" aria-hidden="true" />
                   Resume Account
                 </>
               ) : (
                 <>
-                  <PauseCircle className="h-4 w-4" />
+                  <PauseCircle className="h-4 w-4" aria-hidden="true" />
                   Pause Account
                 </>
               )}
@@ -235,24 +280,46 @@ export function SettingsClient({
           </div>
 
           {pauseMessage ? (
-            <p className="text-xs font-medium text-[#08523B]">{pauseMessage}</p>
+            <p className="text-xs font-medium text-[var(--brand)]">{pauseMessage}</p>
           ) : null}
           {pauseError ? (
-            <p className="text-xs font-medium text-red-700">{pauseError}</p>
+            <p role="alert" className="text-xs font-medium text-[var(--danger)]">
+              {pauseError}
+            </p>
           ) : null}
         </section>
       ) : null}
 
       {/* 4. Delete My Account */}
-      <section className="space-y-3 rounded-2xl border border-red-200 bg-white p-5 shadow-sm">
-        <h2 className="text-base font-bold text-red-700">Delete My Account</h2>
-        <p className="text-xs leading-relaxed text-gray-600">
-          Under Nigeria&apos;s NDPA 2023, you have the right to erase your account and personal data.
-          Deletion is permanent after a 30-day grace period. Accounts with open jobs, active disputes,
-          or pending payouts cannot be deleted until resolved.
-        </p>
+      <section
+        id="delete-account"
+        className="luxury-card scroll-mt-24 space-y-4 border-[var(--danger)]/35 p-5 sm:p-6"
+      >
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--danger)]/30 bg-[var(--danger)]/10 text-[var(--danger)]">
+            <Trash2 className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--danger)]">
+              DANGER ZONE • NDPA 2023 ERASURE
+            </p>
+            <h2 className="font-serif-display mt-0.5 text-xl font-semibold text-[var(--danger)]">
+              Delete My Account
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              Under Nigeria&apos;s NDPA 2023, you have the right to erase your account and
+              personal data. Deletion is permanent after a 30-day grace period. Accounts
+              with open jobs, active disputes, or pending payouts cannot be deleted until
+              resolved.
+            </p>
+          </div>
+        </div>
 
-        <AccountDeletionFlow mode="authenticated" isArtisan={role === "artisan"} />
+        <AccountDeletionFlow
+          mode="authenticated"
+          isArtisan={role === "artisan"}
+          embedded
+        />
       </section>
     </div>
   );
