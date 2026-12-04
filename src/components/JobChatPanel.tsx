@@ -319,7 +319,7 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
             <button
               type="submit"
               disabled={busySafety || reportDetails.trim().length < 5}
-              className="min-h-9 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-white transition hover:opacity-90 disabled:opacity-50"
+              className="min-h-9 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-fg)] transition hover:opacity-90 disabled:opacity-50"
             >
               Submit Report
             </button>
@@ -366,7 +366,7 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                     isMine
-                      ? "rounded-br-sm bg-[var(--brand)] text-white shadow-xs"
+                      ? "rounded-br-sm bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs"
                       : "rounded-bl-sm border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink)]"
                   }`}
                 >
@@ -396,7 +396,7 @@ export function JobChatPanel({ jobId, otherLabel }: JobChatPanelProps) {
           <button
             type="submit"
             disabled={sending || !draft.trim()}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
             {sending ? "Sending..." : "Send"}

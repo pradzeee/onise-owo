@@ -233,7 +233,7 @@ export function OnboardingForm() {
       <button
         type="submit"
         disabled={submitting || !role || !accepted}
-        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[var(--brand-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-base font-semibold text-[var(--brand-fg)] shadow-sm transition hover:bg-[var(--brand-dark)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "Saving..." : "Continue to Oníṣẹ́ ọwọ́"}
       </button>

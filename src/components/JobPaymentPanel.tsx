@@ -280,7 +280,7 @@ export function JobPaymentPanel({
             type="button"
             disabled={busy !== null}
             onClick={handleStartPayment}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
           >
             <CreditCard className="h-4 w-4" />
             {busy === "pay"
@@ -310,7 +310,7 @@ export function JobPaymentPanel({
             type="button"
             disabled={busy !== null}
             onClick={handleConfirmJob}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
           >
             <CheckCircle2 className="h-4 w-4" />
             {busy === "confirm" ? "Confirming..." : "Confirm Job Completed"}

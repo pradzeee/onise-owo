@@ -109,7 +109,7 @@ export default async function SettingsPage() {
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Back to dashboard
             </Link>
-            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--accent)]">
+            <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent)]">
               02 — SETTINGS &amp; PRIVACY
             </span>
           </div>

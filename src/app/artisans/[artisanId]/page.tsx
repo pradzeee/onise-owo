@@ -78,7 +78,7 @@ export default async function ArtisanPublicProfilePage({
             </p>
             <Link
               href="/find"
-              className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)]"
+              className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)]"
             >
               Find nearby artisans
             </Link>
@@ -227,7 +227,7 @@ export default async function ArtisanPublicProfilePage({
           {artisan.is_online && viewerProfile?.role === "customer" ? (
             <Link
               href={`/jobs/new?trade=${encodeURIComponent(artisan.trade)}&artisanId=${encodeURIComponent(artisan.artisan_id)}&artisanName=${encodeURIComponent(artisan.full_name)}&area=${encodeURIComponent(artisan.work_area)}`}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99]"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99]"
             >
               <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
               Book Artisan — Request {artisan.full_name}

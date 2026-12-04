@@ -162,7 +162,7 @@ export function FindArtisansClient({
                 onClick={() => setTrade(t.id)}
                 className={`min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition ${
                   active
-                    ? "border border-[var(--brand)] bg-[var(--brand)] text-white shadow-xs"
+                    ? "border border-[var(--brand)] bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs"
                     : "border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)] hover:border-[var(--brand)]/40 hover:bg-[var(--surface-elevated)]"
                 }`}
               >
@@ -188,7 +188,7 @@ export function FindArtisansClient({
             type="button"
             disabled={locating}
             onClick={handleRequestBrowserLocation}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.98] disabled:opacity-60"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.98] disabled:opacity-60"
           >
             <Navigation className="h-4 w-4" />
             {locating ? "Getting location..." : "Use my current location"}
@@ -267,7 +267,7 @@ export function FindArtisansClient({
                 {artisans.length > 0 ? (
                   <Link
                     href={`/jobs/new?trade=${encodeURIComponent(trade)}&lat=${coords.lat}&lng=${coords.lng}&area=${encodeURIComponent(locationLabel)}`}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-1.5 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
                   >
                     Request nearest 3
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -371,7 +371,7 @@ export function FindArtisansClient({
                             <Link
                               href={`/jobs/new?trade=${encodeURIComponent(trade)}&lat=${coords.lat}&lng=${coords.lng}&area=${encodeURIComponent(locationLabel)}&artisanId=${encodeURIComponent(artisan.artisan_id)}&artisanName=${encodeURIComponent(artisan.full_name)}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex min-h-9 items-center rounded-xl border border-[var(--brand)]/40 bg-[var(--brand-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--brand)] transition hover:bg-[var(--brand)] hover:text-white"
+                              className="inline-flex min-h-9 items-center rounded-xl border border-[var(--brand)]/40 bg-[var(--brand-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--brand)] transition hover:bg-[var(--brand)] hover:text-[var(--brand-fg)]"
                             >
                               Request
                             </Link>

@@ -145,7 +145,7 @@ export default async function TrackSharedJobPage({
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded-full ${
                       reached
-                        ? "bg-[var(--brand)] text-white"
+                        ? "bg-[var(--brand)] text-[var(--brand-fg)]"
                         : "border border-[var(--border)] bg-[var(--surface)]"
                     }`}
                   >
@@ -205,7 +205,7 @@ export default async function TrackSharedJobPage({
             </span>
             <a
               href="tel:112"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--danger)] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--danger)] px-3 py-1.5 text-xs font-semibold text-[var(--danger-fg)] transition hover:opacity-90"
             >
               <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
               Call 112

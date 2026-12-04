@@ -131,7 +131,7 @@ export function TrustedContactCard() {
         <button
           type="submit"
           disabled={busy}
-          className="min-h-11 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
+          className="min-h-11 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
         >
           {busy ? "Saving..." : savedMasked ? "Update contact" : "Save contact"}
         </button>

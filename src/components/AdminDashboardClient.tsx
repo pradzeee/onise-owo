@@ -133,7 +133,7 @@ export function AdminDashboardClient({
         <div className="flex flex-wrap gap-2.5">
           <Link
             href="/admin/verifications"
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Full Verification Queue (60s selfies)
@@ -234,7 +234,7 @@ export function AdminDashboardClient({
                           "Suspension upheld after human review and logged to audit_log.",
                         )
                       }
-                      className="min-h-9 rounded-lg bg-[var(--danger)] px-3 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
+                      className="min-h-9 rounded-lg bg-[var(--danger)] px-3 text-xs font-semibold text-[var(--danger-fg)] transition hover:opacity-90 disabled:opacity-55"
                     >
                       Uphold
                     </button>
@@ -249,7 +249,7 @@ export function AdminDashboardClient({
                           "Suspension lifted and account restored. Logged to audit_log.",
                         )
                       }
-                      className="min-h-9 rounded-lg bg-[var(--brand)] px-3 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
+                      className="min-h-9 rounded-lg bg-[var(--brand)] px-3 text-xs font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
                     >
                       Lift Suspension
                     </button>
@@ -286,7 +286,7 @@ export function AdminDashboardClient({
               onClick={() => setTab(item.id as TabKey)}
               className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 active
-                  ? "bg-[var(--brand)] text-white shadow-xs"
+                  ? "bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs"
                   : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
               }`}
             >
@@ -339,7 +339,7 @@ export function AdminDashboardClient({
                 </div>
                 <Link
                   href="/admin/verifications"
-                  className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)]"
+                  className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)]"
                 >
                   Inspect Selfie &amp; Review
                 </Link>
@@ -439,7 +439,7 @@ export function AdminDashboardClient({
                         "Account removed, sessions terminated, and logged to audit_log.",
                       )
                     }
-                    className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
+                    className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-[var(--danger-fg)] transition hover:opacity-90 disabled:opacity-55"
                   >
                     Remove Account
                   </button>
@@ -555,7 +555,7 @@ export function AdminDashboardClient({
                             "Dispute resolved: payment released to artisan & logged.",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-[var(--brand)] px-3 font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
+                        className="min-h-9 rounded-lg bg-[var(--brand)] px-3 font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
                       >
                         Release to Artisan
                       </button>
@@ -573,7 +573,7 @@ export function AdminDashboardClient({
                             "Dispute resolved: job marked for refund & logged.",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
+                        className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-[var(--danger-fg)] transition hover:opacity-90 disabled:opacity-55"
                       >
                         Refund Customer
                       </button>
@@ -661,7 +661,7 @@ export function AdminDashboardClient({
                             "Report marked resolved & logged to audit_log.",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-[var(--brand)] px-3 font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
+                        className="min-h-9 rounded-lg bg-[var(--brand)] px-3 font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
                       >
                         Resolve
                       </button>
@@ -696,7 +696,7 @@ export function AdminDashboardClient({
                             "Urgent safety suspension applied immediately on reported user!",
                           )
                         }
-                        className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-55"
+                        className="min-h-9 rounded-lg bg-[var(--danger)] px-3 font-semibold text-[var(--danger-fg)] transition hover:opacity-90 disabled:opacity-55"
                       >
                         Urgent Suspend Reported User
                       </button>

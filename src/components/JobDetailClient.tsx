@@ -304,7 +304,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     <span
                       className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-bold transition ${
                         isDone
-                          ? "border-[var(--brand)] bg-[var(--brand)] text-white"
+                          ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--brand-fg)]"
                           : isCurrent
                             ? "border-[var(--brand)] bg-[var(--surface)] text-[var(--brand)] ring-4 ring-[var(--brand-soft)]"
                             : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]"
@@ -313,7 +313,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                       {isDone ? <Check className="h-3 w-3" /> : idx + 1}
                     </span>
                     <span
-                      className={`font-mono-tech mt-1.5 text-center text-[9px] font-medium uppercase tracking-[0.06em] ${
+                      className={`font-mono-tech mt-1.5 text-center text-[11px] font-medium uppercase tracking-[0.06em] ${
                         isDone || isCurrent
                           ? "text-[var(--ink)]"
                           : "text-[var(--ink-muted)]"
@@ -445,7 +445,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     }
                   })
                 }
-                className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
+                className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
               >
                 {busy === "accept" ? "Accepting..." : "Accept Job Now"}
               </button>
@@ -553,7 +553,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
             <button
               type="submit"
               disabled={busy !== null || startCodeInput.length !== 4}
-              className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
+              className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
             >
               {busy === "start" ? "Checking..." : "Verify & Start Job"}
             </button>
@@ -606,7 +606,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                       () => setNotice("Quote accepted! Your artisan can now head over."),
                     )
                   }
-                  className="min-h-11 flex-1 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
+                  className="min-h-11 flex-1 rounded-xl bg-[var(--brand)] px-4 text-xs font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-50"
                 >
                   Accept Quote
                 </button>
@@ -678,7 +678,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
               <button
                 type="submit"
                 disabled={busy !== null || !quoteNaira.trim()}
-                className="min-h-11 w-full rounded-xl bg-[var(--brand)] px-5 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-50 sm:w-auto"
+                className="min-h-11 w-full rounded-xl bg-[var(--brand)] px-5 text-xs font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-50 sm:w-auto"
               >
                 {busy === "quote" ? "Sending quote..." : "Send Quote"}
               </button>
@@ -731,7 +731,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     () => setNotice("Marked as En Route. Customer notified."),
                   )
                 }
-                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)]"
+                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)]"
               >
                 I&apos;m En Route
               </button>
@@ -752,7 +752,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                       ),
                   )
                 }
-                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)]"
+                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)]"
               >
                 I Have Arrived
               </button>
@@ -770,7 +770,7 @@ export function JobDetailClient({ jobId }: { jobId: string }) {
                     () => setNotice("Job marked Completed!"),
                   )
                 }
-                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-dark)]"
+                className="min-h-12 flex-1 rounded-xl bg-[var(--brand)] px-4 text-sm font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)]"
               >
                 Mark Job Completed
               </button>

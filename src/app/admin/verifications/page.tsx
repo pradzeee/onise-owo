@@ -71,7 +71,7 @@ export default async function AdminVerificationsPage() {
             </p>
             <Link
               href="/dashboard"
-              className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)]"
+              className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)]"
             >
               Return to dashboard
             </Link>

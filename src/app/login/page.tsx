@@ -51,7 +51,7 @@ export default async function LoginPage() {
               className="h-3.5 w-3.5 text-[var(--accent)]"
               aria-hidden="true"
             />
-            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+            <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]">
               01 — SECURE ACCESS
             </span>
           </div>

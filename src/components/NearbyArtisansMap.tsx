@@ -5,6 +5,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { NearbyArtisanResult } from "@/lib/constants";
 import { DISCOVERY_RADIUS_METERS, formatDistanceMeters } from "@/lib/location";
+import { useTheme } from "./ThemeProvider";
 
 interface NearbyArtisansMapProps {
   center: { lat: number; lng: number };
@@ -27,6 +28,8 @@ export function NearbyArtisansMap({
   selectedArtisanId,
   onSelectArtisan,
 }: NearbyArtisansMapProps) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
@@ -65,35 +68,43 @@ export function NearbyArtisansMap({
     group.clearLayers();
     map.setView([center.lat, center.lng], 12, { animate: true });
 
+    const brandColor = isDark ? "#10B981" : "#0B6E4F";
+    const accentColor = isDark ? "#D9944F" : "#9A5519";
+    const userBg = isDark ? "#F5EFE6" : "#171411";
+    const markerBorder = isDark ? "#0D0B0A" : "#F7F4EE";
+    const artisanFg = isDark ? "#061A13" : "#FFFFFF";
+    const popupInk = isDark ? "#F5EFE6" : "#171411";
+    const popupMuted = isDark ? "#B0A69A" : "#5C544B";
+
     // 10 km discovery radius ring
     L.circle([center.lat, center.lng], {
       radius: DISCOVERY_RADIUS_METERS,
-      color: "#0B6E4F",
+      color: brandColor,
       weight: 1.5,
-      fillColor: "#0B6E4F",
-      fillOpacity: 0.08,
+      fillColor: brandColor,
+      fillOpacity: isDark ? 0.12 : 0.08,
     }).addTo(group);
 
     // Search center marker (rounded ~100m, never exact customer address)
     const userIcon = L.divIcon({
       className: "",
-      html: `<div style="width:16px;height:16px;border-radius:9999px;background:#171411;border:3px solid #F7F4EE;box-shadow:0 2px 6px rgba(0,0,0,0.45);"></div>`,
+      html: `<div style="width:16px;height:16px;border-radius:9999px;background:${userBg};border:3px solid ${markerBorder};box-shadow:0 2px 6px rgba(0,0,0,0.45);"></div>`,
       iconSize: [16, 16],
       iconAnchor: [8, 8],
     });
     L.marker([center.lat, center.lng], { icon: userIcon })
       .bindPopup(
-        `<div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.4;color:#171411;"><strong>Your approximate search area</strong><br/><span style="color:#665E54;">Rounded to ~100 m</span></div>`,
+        `<div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.4;color:${popupInk};"><strong>Your approximate search area</strong><br/><span style="color:${popupMuted};">Rounded to ~100 m</span></div>`,
       )
       .addTo(group);
 
     // Verified Online artisans within 10 km
     for (const artisan of artisans) {
       const isSelected = artisan.artisan_id === selectedArtisanId;
-      const bg = isSelected ? "#B86B27" : "#0B6E4F";
+      const bg = isSelected ? accentColor : brandColor;
       const artisanIcon = L.divIcon({
         className: "",
-        html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#FFFFFF;font-weight:700;font-size:12px;border:2.5px solid #F7F4EE;box-shadow:0 3px 8px rgba(0,0,0,0.38);">★</div>`,
+        html: `<div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:${artisanFg};font-weight:700;font-size:12px;border:2.5px solid ${markerBorder};box-shadow:0 3px 8px rgba(0,0,0,0.38);">★</div>`,
         iconSize: [30, 30],
         iconAnchor: [15, 15],
       });
@@ -104,10 +115,10 @@ export function NearbyArtisansMap({
           : "New verified artisan";
 
       const popupHtml = `
-        <div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.45;color:#171411;">
+        <div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.45;color:${popupInk};">
           <strong>${escapeHtml(artisan.full_name)}</strong><br/>
-          <span style="color:#665E54;">${escapeHtml(formatDistanceMeters(artisan.distance_meters))}</span><br/>
-          <span style="color:#0B6E4F;font-weight:600;">${escapeHtml(ratingLabel)}</span>
+          <span style="color:${popupMuted};">${escapeHtml(formatDistanceMeters(artisan.distance_meters))}</span><br/>
+          <span style="color:${brandColor};font-weight:600;">${escapeHtml(ratingLabel)}</span>
         </div>
       `;
 
@@ -124,7 +135,7 @@ export function NearbyArtisansMap({
         marker.openPopup();
       }
     }
-  }, [center, artisans, selectedArtisanId, onSelectArtisan]);
+  }, [center, artisans, selectedArtisanId, onSelectArtisan, isDark]);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
@@ -139,15 +150,15 @@ export function NearbyArtisansMap({
         </span>
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full border border-[var(--bg)] bg-[#171411] dark:border-white/70" />
+            <span className="h-2.5 w-2.5 rounded-full border border-[var(--bg)] bg-[var(--ink)]" />
             Search area
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#0B6E4F]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--brand)]" />
             Verified
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#B86B27]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
             Selected
           </span>
         </div>

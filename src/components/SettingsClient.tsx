@@ -187,7 +187,7 @@ export function SettingsClient({
           <button
             type="submit"
             disabled={phoneSaving || !phone}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-60"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-60"
           >
             {phoneSaving
               ? "Saving..."
@@ -220,7 +220,7 @@ export function SettingsClient({
         <a
           href="/api/account/export"
           download
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Download JSON
@@ -261,7 +261,7 @@ export function SettingsClient({
               onClick={() => handleTogglePause(accountStatus !== "paused")}
               className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition disabled:opacity-60 ${
                 accountStatus === "paused"
-                  ? "bg-[var(--brand)] text-white shadow-xs hover:bg-[var(--brand-dark)]"
+                  ? "bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs hover:bg-[var(--brand-dark)]"
                   : "border border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)] hover:opacity-90"
               }`}
             >

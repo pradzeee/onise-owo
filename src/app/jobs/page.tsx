@@ -90,7 +90,7 @@ export default async function JobsListPage() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to dashboard
             </Link>
-            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+            <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
               02 — JOB LEDGER
             </span>
           </div>
@@ -113,7 +113,7 @@ export default async function JobsListPage() {
             {profile.role === "customer" ? (
               <Link
                 href="/jobs/new"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.98]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2.5 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.98]"
               >
                 <PlusCircle className="h-4 w-4" />
                 New job request
@@ -148,7 +148,7 @@ export default async function JobsListPage() {
                       Sent {formatLagosDateTime(req.sent_at)}
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3 py-1.5 font-bold text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3 py-1.5 font-bold text-[var(--brand-fg)]">
                     Review
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>

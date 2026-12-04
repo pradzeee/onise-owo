@@ -163,7 +163,7 @@ export function JobRatingPanel({
           <button
             type="submit"
             disabled={submitting || rating < 1}
-            className="min-h-11 rounded-xl bg-[var(--brand)] px-5 text-xs font-bold text-white transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-xl bg-[var(--brand)] px-5 text-xs font-bold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? "Submitting rating..." : "Submit Rating"}
           </button>

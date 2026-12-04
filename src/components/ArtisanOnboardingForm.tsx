@@ -260,7 +260,7 @@ export function ArtisanOnboardingForm({
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
             href="/dashboard"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
           >
             Back to dashboard
           </Link>
@@ -283,7 +283,7 @@ export function ArtisanOnboardingForm({
                 aria-current={isCurrent ? "step" : undefined}
                 className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition ${
                   isCurrent
-                    ? "border-[var(--brand)] bg-[var(--brand)] text-white shadow-xs"
+                    ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs"
                     : isCompleted
                       ? "border-[var(--brand)]/30 bg-[var(--brand-soft)] text-[var(--brand)]"
                       : "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink-muted)]"
@@ -292,9 +292,9 @@ export function ArtisanOnboardingForm({
                 <span
                   className={`font-mono-tech flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
                     isCurrent
-                      ? "bg-white/20 text-white"
+                      ? "bg-[var(--brand-fg)]/15 text-[var(--brand-fg)]"
                       : isCompleted
-                        ? "bg-[var(--brand)] text-white"
+                        ? "bg-[var(--brand)] text-[var(--brand-fg)]"
                         : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]"
                   }`}
                 >
@@ -557,7 +557,7 @@ export function ArtisanOnboardingForm({
           <button
             type="button"
             onClick={handleNextFromStep1}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99]"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99]"
           >
             Continue to Biometric Consent
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -656,7 +656,7 @@ export function ArtisanOnboardingForm({
               type="button"
               disabled={!faceConsentAccepted}
               onClick={handleNextFromStep2}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
             >
               I Consent — Continue to NIN &amp; Selfie
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -721,7 +721,7 @@ export function ArtisanOnboardingForm({
               className="flex min-h-20 cursor-pointer items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[var(--brand)]/40 bg-[var(--brand-soft)]/50 px-4 py-4 text-sm text-[var(--ink)] transition hover:border-[var(--brand)] hover:bg-[var(--brand-soft)]"
             >
               <span className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-[var(--brand-fg)]">
                   <Camera className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
@@ -741,7 +741,7 @@ export function ArtisanOnboardingForm({
                 onChange={(e) => setSelfie(e.target.files?.[0] ?? null)}
                 className="sr-only"
               />
-              <span className="shrink-0 rounded-lg bg-[var(--brand)] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs">
+              <span className="shrink-0 rounded-lg bg-[var(--brand)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-fg)] shadow-xs">
                 {selfie ? "Retake" : "Capture"}
               </span>
             </label>
@@ -763,7 +763,7 @@ export function ArtisanOnboardingForm({
             <button
               type="submit"
               disabled={submitting || nin.length !== 11 || !selfie}
-              className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
+              className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
             >
               {submitting
                 ? "Verifying identity & notifying guarantor..."

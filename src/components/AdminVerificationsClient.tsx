@@ -181,7 +181,7 @@ export function AdminVerificationsClient({
               onClick={() => setFilter(tab)}
               className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
                 active
-                  ? "bg-[var(--brand)] text-white shadow-xs"
+                  ? "bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs"
                   : "border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--ink)]"
               }`}
             >
@@ -436,7 +436,7 @@ export function AdminVerificationsClient({
                           : "Cannot approve until NIN face match + liveness passed AND guarantor confirmed"
                       }
                       onClick={() => handleReview(artisan.user_id, "approved")}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Approve artisan
                     </button>

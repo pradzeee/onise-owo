@@ -49,14 +49,14 @@ export function Header({ isAuthenticated = false, roleLabel }: HeaderProps) {
           className="flex min-w-0 shrink-0 items-center gap-2.5 transition hover:opacity-90"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--brand)]/25 bg-gradient-to-br from-[var(--brand)] to-[var(--brand-dark)] text-white shadow-xs">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--brand)]/25 bg-gradient-to-br from-[var(--brand)] to-[var(--brand-dark)] text-[var(--brand-fg)] shadow-xs">
             <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
           </span>
           <div className="flex min-w-0 flex-col">
             <span className="font-serif-display truncate text-lg font-semibold leading-none tracking-tight text-[var(--ink)] sm:text-xl">
               {APP_NAME}
             </span>
-            <span className="font-mono-tech mt-1 text-[9px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
+            <span className="font-mono-tech mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]">
               NIGERIA • CRAFT
             </span>
           </div>
@@ -135,7 +135,7 @@ export function Header({ isAuthenticated = false, roleLabel }: HeaderProps) {
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full bg-[var(--brand)] px-3 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.98] sm:px-4 sm:text-sm"
+                className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full bg-[var(--brand)] px-3 text-xs font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.98] sm:px-4 sm:text-sm"
               >
                 Get Started
               </Link>

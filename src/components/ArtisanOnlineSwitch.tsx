@@ -347,7 +347,7 @@ export function ArtisanOnlineSwitch({
           className={`min-h-11 shrink-0 rounded-xl px-5 py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${
             isOnline
               ? "border border-[var(--danger)]/35 bg-[var(--danger)]/10 text-[var(--danger)] hover:bg-[var(--danger)]/15"
-              : "bg-[var(--brand)] text-white shadow-xs hover:bg-[var(--brand-dark)]"
+              : "bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs hover:bg-[var(--brand-dark)]"
           }`}
         >
           {busy

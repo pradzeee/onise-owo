@@ -156,7 +156,7 @@ export function AdminMfaClient({ nextPath }: AdminMfaClientProps) {
         <button
           type="submit"
           disabled={submitting || code.length !== 6}
-          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55"
+          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55"
         >
           {submitting ? "Verifying..." : "Verify & Unlock Admin Console"}
         </button>

@@ -159,7 +159,7 @@ export default async function DashboardPage() {
         <section className="luxury-card p-5 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--accent)]">
+              <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent)]">
                 01 — OVERVIEW
               </p>
               <h1 className="font-serif-display mt-1.5 text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
@@ -248,7 +248,7 @@ export default async function DashboardPage() {
               </div>
               <Link
                 href="/settings#phone"
-                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:opacity-90"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-[var(--accent-fg)] shadow-xs transition hover:opacity-90"
               >
                 Add Phone
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -281,7 +281,7 @@ export default async function DashboardPage() {
               </div>
               <Link
                 href="/artisan/onboarding"
-                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
               >
                 {profile.verification_status === "unverified"
                   ? "Start verification"
@@ -307,7 +307,7 @@ export default async function DashboardPage() {
               <div className="flex flex-wrap gap-2">
                 <Link
                   href="/admin"
-                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-2 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
                 >
                   Admin Dashboard
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -346,7 +346,7 @@ export default async function DashboardPage() {
               <div className="flex flex-wrap gap-2">
                 <Link
                   href="/find"
-                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
                 >
                   Find artisans
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

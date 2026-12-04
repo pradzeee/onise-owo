@@ -303,7 +303,7 @@ export function CreateJobForm({
             type="button"
             disabled={locating}
             onClick={handleUseGpsPin}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--brand-dark)] disabled:opacity-60"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-fg)] transition hover:bg-[var(--brand-dark)] disabled:opacity-60"
           >
             <Navigation className="h-3.5 w-3.5" />
             {locating ? "Pinning..." : "Use my GPS pin"}
@@ -391,7 +391,7 @@ export function CreateJobForm({
       <button
         type="submit"
         disabled={submitting}
-        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99] disabled:opacity-60 sm:text-base"
+        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-3 text-sm font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] active:scale-[0.99] disabled:opacity-60 sm:text-base"
       >
         {submitting
           ? "Compressing photos & notifying artisans..."

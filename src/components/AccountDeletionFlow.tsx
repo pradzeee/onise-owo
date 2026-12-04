@@ -199,7 +199,7 @@ export function AccountDeletionFlow({
 
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--brand-dark)]"
+          className="inline-flex min-h-11 items-center rounded-xl bg-[var(--brand)] px-4 py-2 text-xs font-bold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)]"
         >
           Return to home
         </Link>
@@ -287,7 +287,7 @@ export function AccountDeletionFlow({
             <button
               type="button"
               onClick={onPauseRequested}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-white transition hover:opacity-90"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-[var(--accent-fg)] transition hover:opacity-90"
             >
               <PauseCircle className="h-4 w-4" aria-hidden="true" />
               Pause my account instead
@@ -295,7 +295,7 @@ export function AccountDeletionFlow({
           ) : blockers.canPause ? (
             <Link
               href="/settings"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-white transition hover:opacity-90"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-[var(--accent-fg)] transition hover:opacity-90"
             >
               <PauseCircle className="h-4 w-4" aria-hidden="true" />
               Go to Settings to pause your account
@@ -352,7 +352,7 @@ export function AccountDeletionFlow({
           <button
             type="submit"
             disabled={busy || (mode === "public" && (!phone.trim() || !captchaToken))}
-            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--danger)] px-4 py-3 text-xs font-bold text-white shadow-xs transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--danger)] px-4 py-3 text-xs font-bold text-[var(--danger-fg)] shadow-xs transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
           >
             {busy ? "Checking blockers & sending OTP..." : "Send Deletion Confirmation Code"}
           </button>
@@ -407,7 +407,7 @@ export function AccountDeletionFlow({
             <button
               type="submit"
               disabled={busy || otp.length !== 6}
-              className="min-h-12 flex-1 rounded-xl bg-[var(--danger)] px-4 text-xs font-bold text-white shadow-xs transition hover:opacity-90 disabled:opacity-50 sm:text-sm"
+              className="min-h-12 flex-1 rounded-xl bg-[var(--danger)] px-4 text-xs font-bold text-[var(--danger-fg)] shadow-xs transition hover:opacity-90 disabled:opacity-50 sm:text-sm"
             >
               {busy ? "Deleting account..." : "Confirm Permanent Account Deletion"}
             </button>

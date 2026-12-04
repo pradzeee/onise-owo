@@ -75,7 +75,7 @@ export function AdminReconciliationClient({
           type="button"
           disabled={busy}
           onClick={handleRunReconciliation}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-2.5 text-xs font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:opacity-55"
         >
           <RefreshCw className={`h-4 w-4 ${busy ? "animate-spin" : ""}`} aria-hidden="true" />
           {busy ? "Reconciling with Paystack..." : "Run Daily Reconciliation"}

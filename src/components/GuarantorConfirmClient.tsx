@@ -222,7 +222,7 @@ export function GuarantorConfirmClient({
           type="button"
           disabled={!privacyAccepted || busy || cooldown > 0}
           onClick={handleSendOtp}
-          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
+          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
         >
           {busy
             ? "Sending one-time code..."
@@ -261,7 +261,7 @@ export function GuarantorConfirmClient({
           <button
             type="submit"
             disabled={busy || otp.length !== 6 || !privacyAccepted}
-            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
+            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-[var(--brand-fg)] shadow-xs transition hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-55 sm:text-base"
           >
             {busy ? "Confirming..." : "Confirm as Guarantor"}
           </button>

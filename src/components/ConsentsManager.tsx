@@ -221,7 +221,7 @@ export function ConsentsManager({ role, initialConsents }: ConsentsManagerProps)
                     className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition disabled:opacity-60 sm:w-auto ${
                       active
                         ? "border border-[var(--danger)]/35 bg-[var(--danger)]/10 text-[var(--danger)] hover:bg-[var(--danger)]/15"
-                        : "bg-[var(--brand)] text-white shadow-xs hover:bg-[var(--brand-dark)]"
+                        : "bg-[var(--brand)] text-[var(--brand-fg)] shadow-xs hover:bg-[var(--brand-dark)]"
                     }`}
                   >
                     <span
